@@ -1,0 +1,14 @@
+{
+  "files.exclude": {
+    "**/.git": true,
+    "**/Library": true,
+    "**/Logs": true,
+    "**/Temp": true,
+    "**/UserSettings": true
+  },
+  "files.associations": {
+    "*.asmdef": "json",
+    "*.asmref": "json"
+  },
+  "dotnet.defaultSolution": "EEscobar_DIG2121_Final_2226.sln"
+}
