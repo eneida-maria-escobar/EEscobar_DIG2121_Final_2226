@@ -2,6 +2,8 @@
 
 Petalpals is a cozy 2D pixel-art farming and creature-collecting game created for DIG2121. This repository contains the completed Part 1 foundation milestone: an organized Unity project with five finalized crop designs and a playable farm Tilemap scene.
 
+Following instructor feedback, the course version is now intentionally scoped to five crops and five Petalpals, with an approximately five-harvest unlock threshold and second-based crop growth. The goal is to demonstrate the complete farming-to-Petalpal loop in about ten minutes.
+
 GitHub repository: `https://github.com/eneida-maria-escobar/EEscobar_DIG2121_Final_2226`
 
 ## Open the project
@@ -22,6 +24,7 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 ## Part 1 deliverables
 
 - Final concept and pitch: `Docs/ConceptAndPitch.md`
+- 500-550-word written component: `Docs/WrittenComponent.md`
 - Crop art direction: `Docs/StarterCrops.md`
 - Crop concept board: `Assets/Art/Concept/StarterCropConceptBoard.png`
 - Four-stage crop sheet: `Assets/Art/Crops/PetalpalsStarterCrops.png`

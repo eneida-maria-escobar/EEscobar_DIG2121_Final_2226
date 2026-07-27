@@ -9,6 +9,7 @@
 - [x] Built a single farm scene with Ground, Soil, Paths, and Fences Tilemaps.
 - [x] Added placeholder art, player movement, collision, and a camera that follows the player.
 - [x] Added an automated Part 1 milestone verification command.
+- [x] Documented Professor Darius Brown's scope feedback and the revised five-crop, five-Petalpal plan in a 500-550-word written component.
 
 Milestone status: **complete**. Unity verification reports:
 
