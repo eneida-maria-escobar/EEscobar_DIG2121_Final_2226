@@ -20,11 +20,6 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 
 - Move: `WASD` or arrow keys.
 - Stop play mode: press the Play button again.
-
-## Part 1 deliverables
-
-- Final concept and pitch: `Docs/ConceptAndPitch.md`
-- 500-550-word written component: `Docs/WrittenComponent.md`
 - Crop art direction: `Docs/StarterCrops.md`
 - Crop concept board: `Assets/Art/Concept/StarterCropConceptBoard.png`
 - Four-stage crop sheet: `Assets/Art/Crops/PetalpalsStarterCrops.png`
@@ -32,11 +27,6 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 - Player movement: `Assets/Scripts/Player/PlayerMovement.cs`
 - Camera follow: `Assets/Scripts/Camera/CameraFollow.cs`
 
-## Verify the milestone
-
-In Unity, choose **Petalpals > Verify Part 1 Milestone**. The completed project reports:
-
-`PASS | Ground 425 | Soil 128 | Paths 45 | Fences 80 | Player movement ready | Camera follow ready | Five crops present`
 
 ## Folder structure
 
