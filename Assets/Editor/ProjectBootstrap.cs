@@ -283,7 +283,7 @@ namespace Petalpals.EditorTools
             CreateText(
                 canvas.transform,
                 "Title",
-                "PETALPALS - FARM FOUNDATION",
+                "PETALPALS",
                 new Vector2(24f, -20f),
                 new Vector2(700f, 56f),
                 30,
