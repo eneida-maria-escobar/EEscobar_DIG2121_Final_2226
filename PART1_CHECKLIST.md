@@ -5,7 +5,7 @@
 - [x] Created a four-stage 16 x 16 pixel-art sprite sheet and opened it in Pixilart.
 - [x] Organized the Unity project into Art, Editor, Scenes, Scripts, Tiles, and Docs.
 - [x] Added Visual Studio Code workspace recommendations and configured VS Code as Unity's script editor.
-- [x] Added Unity-friendly Git settings and connected the project to its private GitHub repository.
+- [x] Added Unity-friendly Git settings and connected the project to its public GitHub repository under `eneida-maria-escobar`.
 - [x] Built a single farm scene with Ground, Soil, Paths, and Fences Tilemaps.
 - [x] Added placeholder art, player movement, collision, and a camera that follows the player.
 - [x] Added an automated Part 1 milestone verification command.
