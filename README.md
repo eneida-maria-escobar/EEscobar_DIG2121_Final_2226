@@ -6,6 +6,10 @@ Following Professor Darius Brown's feedback, the course build is intentionally s
 
 Public repository: `https://github.com/eneida-maria-escobar/EEscobar_DIG2121_Final_2226`
 
+## Cozy farming presentation
+
+The game uses the approachable structure associated with *Stardew Valley*: a top-down pixel farm, a repeating day-and-crop loop, numbered tools in a bottom hotbar, a village shop, an inventory, progressive seed unlocks, and a collection goal. Petalpals remains an original student project with its own farmer sprites, crop artwork, creature designs, names, and five-harvest transformation mechanic.
+
 ## Start the game in Unity
 
 1. Open Unity Hub.
@@ -58,7 +62,7 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 
 ## Verification
 
-In Unity, choose **Petalpals > Verify Parts 2 and 3**. The generated report is saved at `Docs/Parts2And3Verification.txt`.
+In Unity, choose **Petalpals > Verify Part 1 Milestone** and **Petalpals > Verify Parts 2 and 3**. The generated reports are saved at `Docs/Part1Verification.txt` and `Docs/Parts2And3Verification.txt`.
 
 To regenerate the complete scene, choose **Petalpals > Build Parts 2 and 3 Complete Loop**. To create a playable Windows build, choose **Petalpals > Build Windows Playable**.
 
