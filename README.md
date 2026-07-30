@@ -2,10 +2,6 @@
 
 Petalpals is a cozy 2D pixel-art farming and creature-collecting game created by Eneida Escobar for DIG2121. The current Unity project completes the setup, core farming, economy, and Petalpal collection milestones for Parts 1 through 3.
 
-Following Professor Darius Brown's feedback, the course build is intentionally scoped to five crops and five Petalpals. Crops grow across three quick five-second in-game days, and a Petalpal appears after five normal harvests so the full loop can be demonstrated in about ten minutes. The original fifty-harvest value is preserved as a configurable full-design setting.
-
-Public repository: `https://github.com/eneida-maria-escobar/EEscobar_DIG2121_Final_2226`
-
 ## Cozy farming presentation
 
 The game uses the approachable structure associated with *Stardew Valley*: a top-down pixel farm, a repeating day-and-crop loop, numbered tools in a bottom hotbar, a village shop, an inventory, progressive seed unlocks, and a collection goal. Petalpals remains an original student project with its own farmer sprites, crop artwork, creature designs, names, and five-harvest transformation mechanic.
@@ -60,11 +56,6 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 | Pumpkin | Pumpkit | 3 crops sold |
 | Turnip | Turnipuff | 4 crops sold |
 
-## Verification
-
-In Unity, choose **Petalpals > Verify Part 1 Milestone** and **Petalpals > Verify Parts 2 and 3**. The generated reports are saved at `Docs/Part1Verification.txt` and `Docs/Parts2And3Verification.txt`.
-
-To regenerate the complete scene, choose **Petalpals > Build Parts 2 and 3 Complete Loop**. To create a playable Windows build, choose **Petalpals > Build Windows Playable**.
 
 ## Key deliverables
 
