@@ -65,7 +65,10 @@ namespace Petalpals.EditorTools
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
 
-            RenderFarmPreview(camera);
+            if (!Application.isBatchMode)
+            {
+                RenderFarmPreview(camera);
+            }
             Debug.Log("[PETALPALS] Part 1 foundation generated: farm Tilemap, player movement, camera, crop art, and organized folders.");
         }
 

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 605f26ffb51b8a044b20e1ed3b672ce0, type: 3}
+  m_Name: Strawberry
+  m_EditorClassIdentifier: 
+  cropId: strawberry
+  displayName: Strawberry
+  petalpalName: Berrybell
+  seedPrice: 3
+  sellPrice: 7
+  unlockSalesRequired: 1
+  growthDays: 3
+  growthSprites:
+  - {fileID: -4721020299351183723, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
+  - {fileID: 5255168665231968500, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
+  - {fileID: -8655751172623574430, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
+  - {fileID: 2071377885428143601, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
+  petalpalSprite: {fileID: -2088559566757058188, guid: ef0ea67d9a6abe24fb4f413266777bb1, type: 3}

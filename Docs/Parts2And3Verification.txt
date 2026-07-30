@@ -1,0 +1,19 @@
+PETALPALS PARTS 2 AND 3 VERIFICATION
+Generated: 2026-07-29 22:15:07
+
+PASS | Player movement and collision
+PASS | Camera follow
+PASS | Three-frame Pixilart walk cycle
+PASS | Start-of-game boy or girl farmer choice
+PASS | Till, plant, water, grow, and harvest actions
+PASS | 15 interactive farm plots
+PASS | Five crop ScriptableObject data entries
+PASS | Corn, strawberry, carrot, pumpkin, and turnip
+PASS | Three quick in-game growth days
+PASS | Inventory and coin economy
+PASS | Village shop buy/sell loop
+PASS | Progressive seed unlocks
+PASS | Per-crop harvest counters
+PASS | Course threshold 5 / original configuration 50
+PASS | Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff
+PASS | Petalpal collection book
