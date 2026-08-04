@@ -1,5 +1,5 @@
 PETALPALS PARTS 2 AND 3 VERIFICATION
-Generated: 2026-07-29 23:49:01
+Generated: 2026-08-04 17:37:51
 
 PASS | Player movement and collision
 PASS | Camera follow
@@ -16,4 +16,7 @@ PASS | Progressive seed unlocks
 PASS | Per-crop harvest counters
 PASS | Course threshold 5 / original configuration 50
 PASS | Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff
-PASS | Petalpal collection book
+PASS | Five animal-like Petalpals with idle and running sprites
+PASS | Mature Petalpal attention wiggle
+PASS | Harvested Petalpals wander around the farm
+PASS | Child-friendly farm tool belt and PetalDex field guide

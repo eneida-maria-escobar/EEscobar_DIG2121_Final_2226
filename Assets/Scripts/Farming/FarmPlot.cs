@@ -15,6 +15,7 @@ namespace Petalpals
         private bool petalpalCrop;
         private int elapsedGrowthDays;
         private int growthStage;
+        private Vector3 cropRestPosition;
 
         public CropDefinition PlantedCrop => plantedCrop;
         public bool IsTilled => tilled;
@@ -54,7 +55,30 @@ namespace Petalpals
             soilRenderer = soil;
             cropRenderer = crop;
             focusRenderer = focus;
+            cropRestPosition = cropRenderer != null ? cropRenderer.transform.localPosition : Vector3.zero;
             ResetPlot(false);
+        }
+
+        private void Update()
+        {
+            if (cropRenderer == null)
+            {
+                return;
+            }
+
+            if (petalpalCrop && mature && cropRenderer.enabled)
+            {
+                float bounce = (Mathf.Sin(Time.time * 8f) + 1f) * 0.07f;
+                float sway = Mathf.Sin(Time.time * 6f) * 5f;
+                float pulse = 1.22f + Mathf.Sin(Time.time * 8f) * 0.05f;
+                cropRenderer.transform.localPosition = cropRestPosition + Vector3.up * bounce;
+                cropRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, sway);
+                cropRenderer.transform.localScale = Vector3.one * pulse;
+                return;
+            }
+
+            cropRenderer.transform.localPosition = cropRestPosition;
+            cropRenderer.transform.localRotation = Quaternion.identity;
         }
 
         public void SetFocused(bool focused)
@@ -181,6 +205,9 @@ namespace Petalpals
             {
                 cropRenderer.enabled = false;
                 cropRenderer.sprite = null;
+                cropRenderer.transform.localPosition = cropRestPosition;
+                cropRenderer.transform.localRotation = Quaternion.identity;
+                cropRenderer.transform.localScale = Vector3.one;
                 return;
             }
 

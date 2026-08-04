@@ -24,4 +24,8 @@ MonoBehaviour:
   - {fileID: 13157226439239971, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: -8319144570439466667, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: 1302589683660300107, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
-  petalpalSprite: {fileID: -314364351566180533, guid: ef0ea67d9a6abe24fb4f413266777bb1, type: 3}
+  petalpalSprite: {fileID: 739825133598528289, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalRunSprite: {fileID: -1393266445102279530, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalSpecies: Pumpkin patch fox
+  petalpalDescription: A playful orange fox that naps in warm soil and wears a tiny
+    pumpkin cap.

@@ -82,7 +82,6 @@ namespace Petalpals.EditorTools
             PlayerSettings.colorSpace = ColorSpace.Gamma;
 
             EditorSettings.serializationMode = SerializationMode.ForceText;
-            EditorSettings.externalVersionControl = "Visible Meta Files";
 
             string codePath = @"C:\Microsoft VS Code\Code.exe";
             if (File.Exists(codePath))

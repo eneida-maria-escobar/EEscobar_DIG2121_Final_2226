@@ -37,6 +37,7 @@ namespace Petalpals
         private readonly Dictionary<CropDefinition, int> harvestCounts = new Dictionary<CropDefinition, int>();
         private readonly HashSet<CropDefinition> discoveredPetalpals = new HashSet<CropDefinition>();
         private readonly HashSet<CropDefinition> reservedPetalpals = new HashSet<CropDefinition>();
+        private readonly List<PetalpalCompanion> roamingPetalpals = new List<PetalpalCompanion>();
 
         private FarmTool selectedTool = FarmTool.Hoe;
         private OpenPanel openPanel;
@@ -56,12 +57,32 @@ namespace Petalpals
         private GUIStyle smallStyle;
         private GUIStyle centeredStyle;
         private GUIStyle cardStyle;
+        private GUIStyle toolButtonStyle;
+        private GUIStyle selectedToolButtonStyle;
+        private GUIStyle darkTextStyle;
+        private GUIStyle darkHeadingStyle;
+        private GUIStyle badgeStyle;
 
         public CropDefinition[] CropDefinitions => cropDefinitions;
         public FarmPlot[] Plots => plots;
         public int PetalpalThreshold => petalpalThreshold;
         public int OriginalDesignThreshold => originalDesignThreshold;
         public int CurrentDay => currentDay;
+        public int TotalCropsSold => totalCropsSold;
+        public int DiscoveredPetalpalCount => discoveredPetalpals.Count;
+        public bool InputPaused { get; set; }
+        public int TotalHarvested
+        {
+            get
+            {
+                int total = 0;
+                foreach (int count in harvestCounts.Values)
+                {
+                    total += count;
+                }
+                return total;
+            }
+        }
 
         public void Configure(
             PlayerMovement movement,
@@ -104,6 +125,12 @@ namespace Petalpals
         private void Update()
         {
             if (farmerChoice != null && !farmerChoice.HasChosenFarmer)
+            {
+                dayTimer = 0f;
+                return;
+            }
+
+            if (InputPaused)
             {
                 dayTimer = 0f;
                 return;
@@ -344,7 +371,8 @@ namespace Petalpals
             if (isPetalpal)
             {
                 discoveredPetalpals.Add(crop);
-                ShowMessage(crop.PetalpalName + " joined the collection book! Press Tab to see all Petalpals.");
+                SpawnPetalpalCompanion(crop, plot.transform.position);
+                ShowMessage(crop.PetalpalName + " joined your farm! It now runs around outside and has a page in the PetalDex.");
                 return;
             }
 
@@ -356,6 +384,19 @@ namespace Petalpals
                     ? "Threshold reached! The next " + crop.DisplayName + " to finish growing becomes " + crop.PetalpalName + "."
                     : crop.DisplayName + " harvested. " + remaining + " more until its Petalpal can appear."
             );
+        }
+
+        private void SpawnPetalpalCompanion(CropDefinition crop, Vector3 plotPosition)
+        {
+            GameObject companionObject = new GameObject(crop.PetalpalName + " Farm Friend", typeof(SpriteRenderer), typeof(PetalpalCompanion));
+            SpriteRenderer renderer = companionObject.GetComponent<SpriteRenderer>();
+            renderer.sprite = crop.PetalpalSprite;
+            renderer.sortingOrder = 18;
+
+            PetalpalCompanion companion = companionObject.GetComponent<PetalpalCompanion>();
+            Vector2 spawn = (Vector2)plotPosition + Random.insideUnitCircle * 0.35f;
+            companion.Configure(crop.PetalpalSprite, crop.PetalpalRunSprite, spawn);
+            roamingPetalpals.Add(companion);
         }
 
         public bool TryReservePetalpal(CropDefinition crop)
@@ -432,6 +473,11 @@ namespace Petalpals
                 return;
             }
 
+            if (InputPaused)
+            {
+                return;
+            }
+
             BuildStyles();
             DrawStatusPanel();
             DrawToolPanel();
@@ -439,7 +485,9 @@ namespace Petalpals
 
             if (messageTimer > 0f)
             {
-                GUI.Box(new Rect(Screen.width * 0.5f - 360f, Screen.height - 192f, 720f, 42f), message, centeredStyle);
+                Rect messagePanel = new Rect(Screen.width * 0.5f - 360f, Screen.height - 232f, 720f, 42f);
+                DrawColorPanel(messagePanel, new Color32(97, 64, 55, 255), new Color32(255, 246, 211, 245), 3f);
+                GUI.Label(messagePanel, message, centeredStyle);
             }
 
             switch (openPanel)
@@ -501,78 +549,189 @@ namespace Petalpals
                 wordWrap = true,
                 normal = { textColor = Color.white }
             };
+            darkTextStyle = new GUIStyle(GUI.skin.label)
+            {
+                fontSize = 14,
+                wordWrap = true,
+                normal = { textColor = new Color32(63, 49, 55, 255) }
+            };
+            darkHeadingStyle = new GUIStyle(darkTextStyle)
+            {
+                fontSize = 18,
+                fontStyle = FontStyle.Bold
+            };
+            badgeStyle = new GUIStyle(darkTextStyle)
+            {
+                fontSize = 12,
+                fontStyle = FontStyle.Bold,
+                alignment = TextAnchor.MiddleCenter
+            };
+            toolButtonStyle = new GUIStyle(GUI.skin.button)
+            {
+                fontSize = 14,
+                fontStyle = FontStyle.Bold,
+                alignment = TextAnchor.MiddleCenter,
+                wordWrap = true,
+                padding = new RectOffset(8, 8, 8, 8),
+                normal =
+                {
+                    textColor = new Color32(72, 52, 48, 255),
+                    background = MakeTexture(new Color32(255, 239, 198, 255))
+                },
+                hover =
+                {
+                    textColor = new Color32(72, 52, 48, 255),
+                    background = MakeTexture(new Color32(255, 248, 220, 255))
+                }
+            };
+            selectedToolButtonStyle = new GUIStyle(toolButtonStyle)
+            {
+                normal =
+                {
+                    textColor = new Color32(61, 40, 42, 255),
+                    background = MakeTexture(new Color32(255, 203, 91, 255))
+                },
+                hover =
+                {
+                    textColor = new Color32(61, 40, 42, 255),
+                    background = MakeTexture(new Color32(255, 218, 126, 255))
+                }
+            };
+        }
+
+        private static Texture2D MakeTexture(Color32 color)
+        {
+            Texture2D texture = new Texture2D(1, 1);
+            texture.SetPixel(0, 0, color);
+            texture.Apply();
+            return texture;
+        }
+
+        private static void DrawColorPanel(Rect rect, Color32 border, Color32 fill, float borderSize = 4f)
+        {
+            Color previous = GUI.color;
+            GUI.color = border;
+            GUI.DrawTexture(rect, Texture2D.whiteTexture);
+            GUI.color = fill;
+            GUI.DrawTexture(
+                new Rect(rect.x + borderSize, rect.y + borderSize, rect.width - borderSize * 2f, rect.height - borderSize * 2f),
+                Texture2D.whiteTexture
+            );
+            GUI.color = previous;
         }
 
         private void DrawStatusPanel()
         {
-            Rect status = new Rect(Screen.width - 244f, 12f, 232f, 104f);
-            GUI.Box(status, string.Empty);
-            GUI.Label(new Rect(status.x + 14f, status.y + 9f, 200f, 25f), "FARM DAY " + currentDay, headingStyle);
+            Rect status = new Rect(Screen.width - 292f, 14f, 276f, 138f);
+            DrawColorPanel(status, new Color32(76, 109, 84, 255), new Color32(225, 246, 208, 248), 5f);
+
+            Rect titleRibbon = new Rect(status.x + 13f, status.y + 12f, status.width - 26f, 30f);
+            DrawColorPanel(titleRibbon, new Color32(171, 89, 92, 255), new Color32(245, 160, 157, 255), 3f);
+            GUI.Label(titleRibbon, "PETALDEX FIELD GUIDE", badgeStyle);
+
+            int discovered = discoveredPetalpals.Count;
+            GUI.Label(new Rect(status.x + 16f, status.y + 50f, 150f, 26f), "Farm Day " + currentDay, darkHeadingStyle);
             GUI.Label(
-                new Rect(status.x + 14f, status.y + 38f, 205f, 58f),
-                "Next day in " + Mathf.CeilToInt(secondsPerDay - dayTimer) + " seconds\n"
-                + "Coins: " + coins + "     Crops sold: " + totalCropsSold,
-                bodyStyle
+                new Rect(status.x + 16f, status.y + 78f, 154f, 48f),
+                "Sunset in " + Mathf.CeilToInt(secondsPerDay - dayTimer) + " sec\n"
+                + "Pals found: " + discovered + "/5",
+                darkTextStyle
             );
+
+            Rect coinBadge = new Rect(status.xMax - 94f, status.y + 52f, 76f, 31f);
+            DrawColorPanel(coinBadge, new Color32(157, 106, 43, 255), new Color32(255, 216, 105, 255), 3f);
+            GUI.Label(coinBadge, coins + " COINS", badgeStyle);
+
+            Rect soldBadge = new Rect(status.xMax - 94f, status.y + 90f, 76f, 31f);
+            DrawColorPanel(soldBadge, new Color32(95, 93, 130, 255), new Color32(197, 191, 238, 255), 3f);
+            GUI.Label(soldBadge, totalCropsSold + " SOLD", badgeStyle);
         }
 
         private void DrawToolPanel()
         {
-            Rect bar = new Rect(8f, Screen.height - 142f, Screen.width - 16f, 134f);
-            GUI.Box(bar, string.Empty);
+            Rect bar = new Rect(10f, Screen.height - 184f, Screen.width - 20f, 174f);
+            DrawColorPanel(bar, new Color32(92, 58, 50, 255), new Color32(247, 220, 174, 250), 6f);
 
             CropDefinition crop = SelectedCrop;
             int progress = Mathf.Min(GetValue(harvestCounts, crop), petalpalThreshold);
-            GUI.Label(new Rect(bar.x + 14f, bar.y + 10f, 220f, 24f), "PETALPAL GOAL", headingStyle);
+            Rect tracker = new Rect(bar.x + 13f, bar.y + 13f, 250f, bar.height - 26f);
+            DrawColorPanel(tracker, new Color32(90, 122, 91, 255), new Color32(226, 244, 196, 255), 4f);
+            GUI.Label(new Rect(tracker.x + 12f, tracker.y + 8f, 150f, 24f), "PETALDEX TRACKER", darkHeadingStyle);
+            if (discoveredPetalpals.Contains(crop))
+            {
+                DrawSprite(new Rect(tracker.x + 168f, tracker.y + 9f, 66f, 66f), crop.PetalpalSprite);
+            }
+            else
+            {
+                Rect silhouette = new Rect(tracker.x + 176f, tracker.y + 18f, 48f, 48f);
+                DrawColorPanel(silhouette, new Color32(87, 111, 83, 255), new Color32(139, 164, 125, 255), 3f);
+                GUI.Label(silhouette, "?", centeredStyle);
+            }
+
             GUI.Label(
-                new Rect(bar.x + 14f, bar.y + 38f, 220f, 84f),
-                crop.DisplayName + " → " + crop.PetalpalName + "\n"
-                + (discoveredPetalpals.Contains(crop) ? "COLLECTED!" : progress + " of " + petalpalThreshold + " harvested")
-                + "\nQ / R changes crop",
-                smallStyle
+                new Rect(tracker.x + 12f, tracker.y + 38f, 154f, 44f),
+                crop.PetalpalName + "\n" + crop.PetalpalSpecies,
+                darkTextStyle
+            );
+            GUI.Label(
+                new Rect(tracker.x + 12f, tracker.y + 88f, tracker.width - 24f, 48f),
+                discoveredPetalpals.Contains(crop)
+                    ? "FRIEND FOUND! Look for it running around the farm."
+                    : ProgressPips(progress, petalpalThreshold) + "  " + progress + "/" + petalpalThreshold + "\nQ / R changes the tracked crop",
+                darkTextStyle
             );
 
-            float hotbarWidth = Mathf.Clamp(Screen.width - 490f, 330f, 500f);
+            float hotbarWidth = Mathf.Clamp(Screen.width - 600f, 360f, 540f);
             float hotbarX = (Screen.width - hotbarWidth) * 0.5f;
             float slotGap = 8f;
             float slotWidth = (hotbarWidth - slotGap * 2f) / 3f;
-            GUI.Label(new Rect(hotbarX, bar.y + 6f, hotbarWidth, 22f), "CHOOSE A FARM TOOL", centeredStyle);
-            DrawHotbarSlot(new Rect(hotbarX, bar.y + 34f, slotWidth, 88f), FarmTool.Hoe, "1", "HOE", "Till empty dirt");
+            GUI.Label(new Rect(hotbarX, bar.y + 10f, hotbarWidth, 26f), "MY FARM TOOL BELT", darkHeadingStyle);
+            DrawHotbarSlot(new Rect(hotbarX, bar.y + 42f, slotWidth, 112f), FarmTool.Hoe, "1", "HOE", "Make soft soil\nThen press E");
             DrawHotbarSlot(
-                new Rect(hotbarX + slotWidth + slotGap, bar.y + 34f, slotWidth, 88f),
+                new Rect(hotbarX + slotWidth + slotGap, bar.y + 42f, slotWidth, 112f),
                 FarmTool.Seeds,
                 "2",
-                "SEEDS",
-                crop.DisplayName + " x" + GetValue(seedInventory, crop)
+                "SEED BAG",
+                crop.DisplayName + " x" + GetValue(seedInventory, crop) + "\nThen press E"
             );
             DrawHotbarSlot(
-                new Rect(hotbarX + (slotWidth + slotGap) * 2f, bar.y + 34f, slotWidth, 88f),
+                new Rect(hotbarX + (slotWidth + slotGap) * 2f, bar.y + 42f, slotWidth, 112f),
                 FarmTool.WateringCan,
                 "3",
-                "WATER",
-                "Help crops grow"
+                "WATER CAN",
+                "Help crops grow\nThen press E"
             );
 
-            float menuX = bar.xMax - 222f;
-            GUI.Label(new Rect(menuX, bar.y + 10f, 205f, 22f), "OPEN A MENU", headingStyle);
+            float menuX = bar.xMax - 270f;
+            Rect guide = new Rect(menuX, bar.y + 13f, 257f, bar.height - 26f);
+            DrawColorPanel(guide, new Color32(122, 90, 122, 255), new Color32(236, 211, 237, 255), 4f);
+            GUI.Label(new Rect(guide.x + 12f, guide.y + 8f, 220f, 24f), "BACKPACK SHORTCUTS", darkHeadingStyle);
             GUI.Label(
-                new Rect(menuX, bar.y + 38f, 205f, 82f),
-                "B  SHOP - buy and sell\n"
-                + "I   BAG - see your items\n"
-                + "TAB  PALS - collection\n"
-                + "E  USE the chosen tool",
-                smallStyle
+                new Rect(guide.x + 12f, guide.y + 40f, guide.width - 24f, 98f),
+                "B   Village shop\n"
+                + "I    Seed & crop bag\n"
+                + "TAB   Open the PetalDex\n"
+                + "F   Talk to a neighbor\n"
+                + "E   Use / pick up\n"
+                + "WASD or arrows   Walk",
+                darkTextStyle
             );
+        }
+
+        private static string ProgressPips(int progress, int target)
+        {
+            string result = string.Empty;
+            for (int i = 0; i < target; i++)
+            {
+                result += i < progress ? "[O]" : "[ ]";
+            }
+            return result;
         }
 
         private void DrawHotbarSlot(Rect slot, FarmTool tool, string key, string label, string hint)
         {
-            Color oldBackground = GUI.backgroundColor;
-            GUI.backgroundColor = selectedTool == tool
-                ? new Color32(255, 207, 79, 255)
-                : new Color32(112, 92, 69, 255);
-
-            if (GUI.Button(slot, key + "  " + label + "\n" + hint))
+            GUIStyle buttonStyle = selectedTool == tool ? selectedToolButtonStyle : toolButtonStyle;
+            if (GUI.Button(slot, key + "   " + label + "\n\n" + hint, buttonStyle))
             {
                 selectedTool = tool;
                 if (tool == FarmTool.Seeds)
@@ -588,17 +747,13 @@ namespace Petalpals
                     ShowMessage("Water selected. Stand beside a planted crop and press E.");
                 }
             }
-
-            GUI.backgroundColor = oldBackground;
         }
 
         private void DrawContextPrompt()
         {
-            GUI.Box(
-                new Rect(Screen.width * 0.5f - 360f, Screen.height - 240f, 720f, 40f),
-                NextStepInstruction(),
-                centeredStyle
-            );
+            Rect prompt = new Rect(Screen.width * 0.5f - 390f, Screen.height - 278f, 780f, 39f);
+            DrawColorPanel(prompt, new Color32(78, 82, 97, 255), new Color32(88, 103, 113, 245), 3f);
+            GUI.Label(prompt, NextStepInstruction(), centeredStyle);
         }
 
         private string NextStepInstruction()
@@ -707,43 +862,83 @@ namespace Petalpals
 
         private void DrawCollection()
         {
-            Rect window = new Rect(Screen.width * 0.5f - 420f, Screen.height * 0.5f - 230f, 840f, 460f);
-            GUI.Box(window, string.Empty);
-            GUI.Label(new Rect(window.x + 24f, window.y + 18f, 520f, 34f), "PETALPAL COLLECTION BOOK", titleStyle);
+            Rect window = new Rect(Screen.width * 0.5f - 450f, Screen.height * 0.5f - 265f, 900f, 530f);
+            DrawColorPanel(window, new Color32(73, 88, 82, 255), new Color32(255, 244, 208, 252), 7f);
+
+            Rect header = new Rect(window.x + 20f, window.y + 16f, window.width - 40f, 47f);
+            DrawColorPanel(header, new Color32(144, 68, 79, 255), new Color32(239, 137, 143, 255), 4f);
+            GUI.Label(new Rect(header.x + 16f, header.y + 7f, 520f, 32f), "PETALDEX: LITTLE FRIENDS OF THE FARM", darkHeadingStyle);
             GUI.Label(
-                new Rect(window.x + 24f, window.y + 54f, 760f, 44f),
-                "Harvest " + petalpalThreshold + " of a crop; the next one to finish growing becomes its hidden Petalpal.",
-                bodyStyle
+                new Rect(header.xMax - 210f, header.y + 7f, 190f, 32f),
+                discoveredPetalpals.Count + " OF 5 FRIENDS FOUND",
+                badgeStyle
+            );
+            GUI.Label(
+                new Rect(window.x + 28f, window.y + 73f, window.width - 56f, 42f),
+                "Each friendly creature is hiding inside a favorite crop. Harvest "
+                + petalpalThreshold + ", grow one more, then pick up the wiggling surprise!",
+                darkTextStyle
             );
 
-            float cardWidth = 148f;
+            Color32[] borders =
+            {
+                new Color32(152, 111, 42, 255),
+                new Color32(170, 74, 93, 255),
+                new Color32(174, 93, 48, 255),
+                new Color32(107, 75, 113, 255),
+                new Color32(101, 91, 148, 255)
+            };
+            Color32[] fills =
+            {
+                new Color32(255, 226, 127, 255),
+                new Color32(255, 203, 213, 255),
+                new Color32(255, 211, 150, 255),
+                new Color32(225, 196, 229, 255),
+                new Color32(216, 212, 244, 255)
+            };
+
+            float cardWidth = 158f;
             float startX = window.x + 31f;
             for (int i = 0; i < cropDefinitions.Length; i++)
             {
                 CropDefinition crop = cropDefinitions[i];
                 bool discovered = discoveredPetalpals.Contains(crop);
-                Rect card = new Rect(startX + i * (cardWidth + 12f), window.y + 112f, cardWidth, 280f);
-                GUI.Box(card, string.Empty);
+                Rect card = new Rect(startX + i * (cardWidth + 14f), window.y + 124f, cardWidth, 342f);
+                DrawColorPanel(card, borders[i], discovered ? fills[i] : new Color32(220, 216, 204, 255), 5f);
+
                 if (discovered)
                 {
-                    DrawSprite(new Rect(card.x + 26f, card.y + 20f, 96f, 96f), crop.PetalpalSprite);
+                    DrawSprite(new Rect(card.x + 29f, card.y + 18f, 100f, 100f), crop.PetalpalSprite);
                 }
                 else
                 {
-                    GUI.Label(new Rect(card.x + 47f, card.y + 46f, 54f, 54f), "?", titleStyle);
+                    Rect mystery = new Rect(card.x + 39f, card.y + 28f, 80f, 80f);
+                    DrawColorPanel(mystery, new Color32(102, 105, 105, 255), new Color32(148, 150, 145, 255), 4f);
+                    GUI.Label(mystery, "?", centeredStyle);
                 }
 
                 GUI.Label(
-                    new Rect(card.x + 10f, card.y + 130f, card.width - 20f, 128f),
-                    (discovered ? crop.PetalpalName : "Undiscovered")
-                    + "\n\nCrop: " + crop.DisplayName
-                    + "\nProgress: " + Mathf.Min(GetValue(harvestCounts, crop), petalpalThreshold) + "/" + petalpalThreshold
-                    + "\n" + (discovered ? "COLLECTED" : "Keep farming!"),
-                    centeredStyle
+                    new Rect(card.x + 9f, card.y + 125f, card.width - 18f, 28f),
+                    discovered ? crop.PetalpalName : "Mystery Friend",
+                    badgeStyle
+                );
+                GUI.Label(
+                    new Rect(card.x + 11f, card.y + 158f, card.width - 22f, 168f),
+                    "Favorite crop: " + crop.DisplayName
+                    + "\n\n" + (discovered ? crop.PetalpalSpecies + "\n\n" + crop.PetalpalDescription : "Clue: " + ProgressPips(
+                        Mathf.Min(GetValue(harvestCounts, crop), petalpalThreshold),
+                        petalpalThreshold
+                    ) + "\n\nKeep farming to reveal this page."),
+                    darkTextStyle
                 );
             }
 
-            if (GUI.Button(new Rect(window.xMax - 112f, window.y + 18f, 88f, 30f), "Close Tab"))
+            GUI.Label(
+                new Rect(window.x + 28f, window.yMax - 49f, 560f, 28f),
+                "TIP: Friends you discover leave this guide and play around the farm.",
+                darkTextStyle
+            );
+            if (GUI.Button(new Rect(window.xMax - 134f, window.yMax - 51f, 104f, 32f), "Close TAB", toolButtonStyle))
             {
                 TogglePanel(OpenPanel.Collection);
             }

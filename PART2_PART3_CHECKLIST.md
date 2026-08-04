@@ -30,9 +30,13 @@ Part 2 milestone: **complete**. The player can plant, grow, and harvest all five
 - [x] Instructor-scaled five-harvest Petalpal threshold for the course demo.
 - [x] Original fifty-harvest design value retained as a configurable setting.
 - [x] The next crop to mature after the threshold becomes its Petalpal.
-- [x] Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff artwork.
-- [x] Petalpal collection book with progress and discovered states.
-- [x] Stardew-style bottom hotbar with numbered tool slots and Petalpal progress.
+- [x] Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff redesigned as original animal-like Pixilart creatures.
+- [x] Idle and running Pixilart poses for all five Petalpals.
+- [x] Mature Petalpals bounce and sway to attract attention before harvest.
+- [x] Harvested Petalpals run, pause, turn, bob, and wander around the farm.
+- [x] PetalDex field guide with species descriptions, clues, progress, and discovered states.
+- [x] Illustrated bottom farm tool belt with numbered tool slots and Petalpal progress.
+- [x] Matching top-right day, coin, sales, and PetalDex status panel.
 - [x] Plain-language, step-by-step prompts for first-time and younger players.
 - [x] Full farming-to-selling-to-unlocking-to-collecting loop.
 

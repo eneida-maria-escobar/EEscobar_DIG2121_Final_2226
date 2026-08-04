@@ -63,8 +63,23 @@ namespace Petalpals
 
         private void FixedUpdate()
         {
+            if (!InputEnabled)
+            {
+                body.velocity = Vector2.zero;
+                return;
+            }
+
             Vector2 nextPosition = body.position + movementInput * moveSpeed * Time.fixedDeltaTime;
             body.MovePosition(nextPosition);
+        }
+
+        private void OnDisable()
+        {
+            movementInput = Vector2.zero;
+            if (body != null)
+            {
+                body.velocity = Vector2.zero;
+            }
         }
     }
 }

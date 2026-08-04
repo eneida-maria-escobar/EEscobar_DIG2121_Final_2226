@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 namespace Petalpals
@@ -39,6 +41,12 @@ namespace Petalpals
             {
                 playerMovement.InputEnabled = false;
             }
+
+            string previewPath = GetPreviewPath();
+            if (!string.IsNullOrWhiteSpace(previewPath))
+            {
+                StartCoroutine(CaptureInterfacePreview(previewPath));
+            }
         }
 
         private void Update()
@@ -72,6 +80,33 @@ namespace Petalpals
             {
                 playerMovement.InputEnabled = true;
             }
+        }
+
+        private IEnumerator CaptureInterfacePreview(string outputPath)
+        {
+            yield return null;
+            ChooseFarmer("Girl", girlFrames);
+            yield return new WaitForSecondsRealtime(0.35f);
+            ScreenCapture.CaptureScreenshot(outputPath);
+            yield return new WaitForSecondsRealtime(0.75f);
+            Application.Quit();
+        }
+
+        private static string GetPreviewPath()
+        {
+            string[] prefixes = { "--petalpals-preview=", "--petalpals-village-preview=" };
+            foreach (string argument in Environment.GetCommandLineArgs())
+            {
+                foreach (string prefix in prefixes)
+                {
+                    if (argument.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return argument.Substring(prefix.Length).Trim('"');
+                    }
+                }
+            }
+
+            return string.Empty;
         }
 
         private void OnGUI()

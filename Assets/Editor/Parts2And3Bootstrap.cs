@@ -15,8 +15,9 @@ namespace Petalpals.EditorTools
     {
         private const string ScenePath = "Assets/Scenes/FarmScene.unity";
         private const string CropSheetPath = "Assets/Art/Crops/PetalpalsStarterCrops.png";
-        private const string CharacterSheetPath = "Assets/Art/Characters/PetalpalsCharacterSheet.png";
+        private const string PetalpalSheetPath = "Assets/Art/Characters/PetalpalsAnimalSheet.png";
         private const string FarmerOptionsPath = "Assets/Art/Characters/FarmerOptions.png";
+        private const string TownsfolkSheetPath = "Assets/Art/Characters/TownsfolkSheet.png";
 
         [MenuItem("Petalpals/Build Parts 2 and 3 Complete Loop")]
         public static void Generate()
@@ -76,6 +77,14 @@ namespace Petalpals.EditorTools
             PetalpalsGameController controller = systems.AddComponent<PetalpalsGameController>();
             controller.Configure(movement, farmerChoice, definitions, plots, 5f, 5, 50, 40);
 
+            TownsfolkStoryController story = systems.AddComponent<TownsfolkStoryController>();
+            story.Configure(
+                movement,
+                farmerChoice,
+                controller,
+                AssetDatabase.LoadAssetAtPath<Texture2D>(TownsfolkSheetPath)
+            );
+
             CameraFollow follow = UnityEngine.Object.FindObjectOfType<CameraFollow>();
             if (follow != null)
             {
@@ -93,7 +102,8 @@ namespace Petalpals.EditorTools
                 RenderPreview();
             }
             Parts2And3Verifier.Verify();
-            Debug.Log("[PETALPALS] Parts 2 and 3 generated: farming, growth, five crops, shop, inventory, unlocks, counters, Petalpals, and collection book.");
+            Part4Verifier.Verify();
+            Debug.Log("[PETALPALS] Parts 1 through 4 generated: farm loop, economy, Petalpals, inheritance story, and four milestone-aware townsfolk.");
         }
 
         [MenuItem("Petalpals/Build Windows Playable")]
@@ -120,9 +130,29 @@ namespace Petalpals.EditorTools
         private static void ImportGameplaySprites()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            ConfigureMultipleSpriteSheet(CharacterSheetPath, BuildCharacterMetadata());
+            ConfigureMultipleSpriteSheet(PetalpalSheetPath, BuildPetalpalMetadata());
             ConfigureMultipleSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata());
             ConfigureMultipleSpriteSheet(CropSheetPath, BuildCropMetadata());
+            ConfigureSingleSpriteTexture(TownsfolkSheetPath);
+        }
+
+        private static void ConfigureSingleSpriteTexture(string path)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+            {
+                throw new FileNotFoundException("Townsfolk sprite sheet is missing.", path);
+            }
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = 16f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
         }
 
         private static void ConfigureMultipleSpriteSheet(string path, SpriteMetaData[] metadata)
@@ -147,19 +177,16 @@ namespace Petalpals.EditorTools
             importer.SaveAndReimport();
         }
 
-        private static SpriteMetaData[] BuildCharacterMetadata()
+        private static SpriteMetaData[] BuildPetalpalMetadata()
         {
-            return new[]
+            string[] names = { "Cornocopia", "Berrybell", "Carrohare", "Pumpkit", "Turnipuff" };
+            List<SpriteMetaData> metadata = new List<SpriteMetaData>();
+            for (int i = 0; i < names.Length; i++)
             {
-                SpriteMetadata("Farmer_Idle", 0, 32),
-                SpriteMetadata("Farmer_WalkA", 16, 32),
-                SpriteMetadata("Farmer_WalkB", 32, 32),
-                SpriteMetadata("Cornocopia", 0, 16),
-                SpriteMetadata("Berrybell", 16, 16),
-                SpriteMetadata("Carrohare", 32, 16),
-                SpriteMetadata("Pumpkit", 0, 0),
-                SpriteMetadata("Turnipuff", 16, 0)
-            };
+                metadata.Add(SpriteMetadata(names[i] + "_Idle", i * 16, 16));
+                metadata.Add(SpriteMetadata(names[i] + "_Run", i * 16, 0));
+            }
+            return metadata.ToArray();
         }
 
         private static SpriteMetaData[] BuildFarmerOptionsMetadata()
@@ -208,7 +235,22 @@ namespace Petalpals.EditorTools
             string[] ids = { "corn", "strawberry", "carrot", "pumpkin", "turnip" };
             string[] names = { "Corn", "Strawberry", "Carrot", "Pumpkin", "Turnip" };
             string[] pals = { "Cornocopia", "Berrybell", "Carrohare", "Pumpkit", "Turnipuff" };
-            string[] palSpriteNames = { "Cornocopia", "Berrybell", "Carrohare", "Pumpkit", "Turnipuff" };
+            string[] species =
+            {
+                "Corn-tail squirrel",
+                "Strawberry meadow bunny",
+                "Carrot-ear hare",
+                "Pumpkin patch fox",
+                "Turnip-cloud lamb"
+            };
+            string[] descriptions =
+            {
+                "A sunny little squirrel whose corn-cob tail rustles when treasure is near.",
+                "A shy pink bunny that leaves berry-sweet footprints around watered crops.",
+                "A speedy garden hare with leafy ears and a talent for finding loose seeds.",
+                "A playful orange fox that naps in warm soil and wears a tiny pumpkin cap.",
+                "A gentle lavender lamb with turnip-soft wool that bounces when it is happy."
+            };
             int[] buyPrices = { 2, 3, 3, 5, 4 };
             int[] sellPrices = { 4, 7, 6, 11, 8 };
             int[] unlockSales = { 0, 1, 2, 3, 4 };
@@ -236,7 +278,10 @@ namespace Petalpals.EditorTools
                     unlockSales[i],
                     3,
                     stages,
-                    FindSprite(CharacterSheetPath, palSpriteNames[i])
+                    FindSprite(PetalpalSheetPath, pals[i] + "_Idle"),
+                    FindSprite(PetalpalSheetPath, pals[i] + "_Run"),
+                    species[i],
+                    descriptions[i]
                 );
                 EditorUtility.SetDirty(definition);
                 definitions[i] = definition;

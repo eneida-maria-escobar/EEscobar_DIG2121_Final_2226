@@ -14,6 +14,9 @@ namespace Petalpals
         [SerializeField] private int growthDays = 3;
         [SerializeField] private Sprite[] growthSprites;
         [SerializeField] private Sprite petalpalSprite;
+        [SerializeField] private Sprite petalpalRunSprite;
+        [SerializeField] private string petalpalSpecies;
+        [SerializeField, TextArea] private string petalpalDescription;
 
         public string CropId => cropId;
         public string DisplayName => displayName;
@@ -24,6 +27,9 @@ namespace Petalpals
         public int GrowthDays => Mathf.Max(1, growthDays);
         public Sprite[] GrowthSprites => growthSprites;
         public Sprite PetalpalSprite => petalpalSprite;
+        public Sprite PetalpalRunSprite => petalpalRunSprite;
+        public string PetalpalSpecies => petalpalSpecies;
+        public string PetalpalDescription => petalpalDescription;
 
         public void Configure(
             string id,
@@ -34,7 +40,10 @@ namespace Petalpals
             int salesToUnlock,
             int daysToGrow,
             Sprite[] stages,
-            Sprite palSprite
+            Sprite palSprite,
+            Sprite palRunSprite,
+            string palSpecies,
+            string palDescription
         )
         {
             cropId = id;
@@ -46,6 +55,9 @@ namespace Petalpals
             growthDays = Mathf.Max(1, daysToGrow);
             growthSprites = stages;
             petalpalSprite = palSprite;
+            petalpalRunSprite = palRunSprite;
+            petalpalSpecies = palSpecies;
+            petalpalDescription = palDescription;
         }
     }
 }

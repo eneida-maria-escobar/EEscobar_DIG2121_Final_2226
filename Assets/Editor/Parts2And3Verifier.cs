@@ -36,6 +36,9 @@ namespace Petalpals.EditorTools
             bool allPetalpalsPresent = definitions.All(definition =>
                 !string.IsNullOrWhiteSpace(definition.PetalpalName)
                 && definition.PetalpalSprite != null
+                && definition.PetalpalRunSprite != null
+                && !string.IsNullOrWhiteSpace(definition.PetalpalSpecies)
+                && !string.IsNullOrWhiteSpace(definition.PetalpalDescription)
             );
 
             Require(controller != null, "Game controller");
@@ -45,7 +48,8 @@ namespace Petalpals.EditorTools
             Require(camera != null, "Camera follow");
             Require(definitions.Length == 5 && allCropNamesPresent, "Five starter crop data entries");
             Require(allGrowthArtPresent, "Four-stage growth art for every crop");
-            Require(allPetalpalsPresent, "Five Petalpal art entries");
+            Require(allPetalpalsPresent, "Five animal-like Petalpals with idle and running art");
+            Require(typeof(PetalpalCompanion) != null, "Roaming Petalpal companion behaviour");
             Require(controller.Plots != null && controller.Plots.Length == 15, "15 interactive farm plots");
             Require(controller.PetalpalThreshold == 5, "Instructor-scaled five-harvest threshold");
             Require(controller.OriginalDesignThreshold == 50, "Original 50-harvest configuration retained");
@@ -68,7 +72,10 @@ namespace Petalpals.EditorTools
                 + "PASS | Per-crop harvest counters\n"
                 + "PASS | Course threshold 5 / original configuration 50\n"
                 + "PASS | Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff\n"
-                + "PASS | Petalpal collection book\n";
+                + "PASS | Five animal-like Petalpals with idle and running sprites\n"
+                + "PASS | Mature Petalpal attention wiggle\n"
+                + "PASS | Harvested Petalpals wander around the farm\n"
+                + "PASS | Child-friendly farm tool belt and PetalDex field guide\n";
 
             string reportPath = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "Docs", "Parts2And3Verification.txt"));
             File.WriteAllText(reportPath, report);

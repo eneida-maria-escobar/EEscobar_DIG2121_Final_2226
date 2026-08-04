@@ -24,4 +24,8 @@ MonoBehaviour:
   - {fileID: 5255168665231968500, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: -8655751172623574430, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: 2071377885428143601, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
-  petalpalSprite: {fileID: -2088559566757058188, guid: ef0ea67d9a6abe24fb4f413266777bb1, type: 3}
+  petalpalSprite: {fileID: -7407907062599574486, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalRunSprite: {fileID: 7249810891374246968, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalSpecies: Strawberry meadow bunny
+  petalpalDescription: A shy pink bunny that leaves berry-sweet footprints around
+    watered crops.

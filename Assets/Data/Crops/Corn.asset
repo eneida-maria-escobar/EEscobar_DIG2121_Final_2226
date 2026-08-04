@@ -24,4 +24,8 @@ MonoBehaviour:
   - {fileID: -6623610416036972467, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: -8489920685266809423, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   - {fileID: -8304761740423019049, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
-  petalpalSprite: {fileID: 4610901328420321324, guid: ef0ea67d9a6abe24fb4f413266777bb1, type: 3}
+  petalpalSprite: {fileID: -6107525534201267403, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalRunSprite: {fileID: -3508819672897320006, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
+  petalpalSpecies: Corn-tail squirrel
+  petalpalDescription: A sunny little squirrel whose corn-cob tail rustles when treasure
+    is near.
