@@ -1843,8 +1843,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 189831871}
   cropRenderer: {fileID: 106510464}
   focusRenderer: {fileID: 895274037}
@@ -2114,8 +2114,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dede3a376cdce5d4da7364e70b2d65ee, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   moveSpeed: 4
 --- !u!61 &304803974
 BoxCollider2D:
@@ -2251,8 +2251,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be3ba62cb76174b459eb65fab2a0793d, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   idleSprite: {fileID: -7741923276927235965, guid: 9275275dcde996742922fb68bb2bc865, type: 3}
   walkSpriteA: {fileID: 5711972274403424918, guid: 9275275dcde996742922fb68bb2bc865, type: 3}
   walkSpriteB: {fileID: -3290901713594461176, guid: 9275275dcde996742922fb68bb2bc865, type: 3}
@@ -2470,8 +2470,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 443534208}
   cropRenderer: {fileID: 578000073}
   focusRenderer: {fileID: 2012200972}
@@ -3160,8 +3160,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 994145358}
   cropRenderer: {fileID: 1588140885}
   focusRenderer: {fileID: 1440641170}
@@ -3346,8 +3346,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1170250507}
   cropRenderer: {fileID: 1977205622}
   focusRenderer: {fileID: 1673280801}
@@ -3532,8 +3532,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1279032184}
   cropRenderer: {fileID: 1972591833}
   focusRenderer: {fileID: 1324016500}
@@ -8327,8 +8327,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1357967255}
   cropRenderer: {fileID: 1744699050}
   focusRenderer: {fileID: 1503038270}
@@ -8429,8 +8429,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1359147400}
   cropRenderer: {fileID: 874574550}
   focusRenderer: {fileID: 1017139784}
@@ -8531,8 +8531,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1369702052}
   cropRenderer: {fileID: 1301859468}
   focusRenderer: {fileID: 38639505}
@@ -8633,8 +8633,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1401230229}
   cropRenderer: {fileID: 400760397}
   focusRenderer: {fileID: 493806033}
@@ -9899,8 +9899,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4be17d87d57d2774f8361132470254b6, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   player: {fileID: 304803973}
   farmerChoice: {fileID: 1465036096}
   game: {fileID: 1465036095}
@@ -9930,8 +9930,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 087661548368f6f45b0e1103c210bd06, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   player: {fileID: 304803973}
   farmerChoice: {fileID: 1465036096}
   cropDefinitions:
@@ -9970,8 +9970,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e43a51c36added344a57fb9b57652cde, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   playerMovement: {fileID: 304803973}
   playerAnimator: {fileID: 304803977}
   boyFrames:
@@ -10179,8 +10179,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d176a78ffd8f16e4b81f28fa0b94b5e7, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   target: {fileID: 304803972}
   smoothTime: 0.12
   minimum: {x: -6.5, y: -2.5}
@@ -10687,8 +10687,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1864780343}
   cropRenderer: {fileID: 701807852}
   focusRenderer: {fileID: 16970562}
@@ -10789,8 +10789,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1878714077}
   cropRenderer: {fileID: 1415549990}
   focusRenderer: {fileID: 1955810089}
@@ -10891,8 +10891,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1896093941}
   cropRenderer: {fileID: 214773882}
   focusRenderer: {fileID: 1189443840}
@@ -10993,8 +10993,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1935786452}
   cropRenderer: {fileID: 2063976860}
   focusRenderer: {fileID: 514746484}
@@ -11347,8 +11347,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 1999611023}
   cropRenderer: {fileID: 314252070}
   focusRenderer: {fileID: 488988288}
@@ -12259,8 +12259,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: afc7a49c69965c244b0ba8c74e0bdbfb, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   soilRenderer: {fileID: 2073542643}
   cropRenderer: {fileID: 224764195}
   focusRenderer: {fileID: 1652498880}

@@ -576,12 +576,12 @@ namespace Petalpals
                 normal =
                 {
                     textColor = new Color32(72, 52, 48, 255),
-                    background = MakeTexture(new Color32(255, 239, 198, 255))
+                    background = MakeTexture(new Color32(215, 201, 165, 255))
                 },
                 hover =
                 {
                     textColor = new Color32(72, 52, 48, 255),
-                    background = MakeTexture(new Color32(255, 248, 220, 255))
+                    background = MakeTexture(new Color32(238, 233, 218, 255))
                 }
             };
             selectedToolButtonStyle = new GUIStyle(toolButtonStyle)
@@ -589,12 +589,12 @@ namespace Petalpals
                 normal =
                 {
                     textColor = new Color32(61, 40, 42, 255),
-                    background = MakeTexture(new Color32(255, 203, 91, 255))
+                    background = MakeTexture(new Color32(137, 151, 123, 255))
                 },
                 hover =
                 {
                     textColor = new Color32(61, 40, 42, 255),
-                    background = MakeTexture(new Color32(255, 218, 126, 255))
+                    background = MakeTexture(new Color32(154, 160, 155, 255))
                 }
             };
         }
@@ -623,10 +623,10 @@ namespace Petalpals
         private void DrawStatusPanel()
         {
             Rect status = new Rect(Screen.width - 292f, 14f, 276f, 138f);
-            DrawColorPanel(status, new Color32(76, 109, 84, 255), new Color32(225, 246, 208, 248), 5f);
+            DrawColorPanel(status, new Color32(63, 85, 69, 255), new Color32(224, 226, 211, 248), 5f);
 
             Rect titleRibbon = new Rect(status.x + 13f, status.y + 12f, status.width - 26f, 30f);
-            DrawColorPanel(titleRibbon, new Color32(171, 89, 92, 255), new Color32(245, 160, 157, 255), 3f);
+            DrawColorPanel(titleRibbon, new Color32(90, 65, 54, 255), new Color32(138, 95, 71, 255), 3f);
             GUI.Label(titleRibbon, "PETALDEX FIELD GUIDE", badgeStyle);
 
             int discovered = discoveredPetalpals.Count;
@@ -639,23 +639,23 @@ namespace Petalpals
             );
 
             Rect coinBadge = new Rect(status.xMax - 94f, status.y + 52f, 76f, 31f);
-            DrawColorPanel(coinBadge, new Color32(157, 106, 43, 255), new Color32(255, 216, 105, 255), 3f);
+            DrawColorPanel(coinBadge, new Color32(90, 65, 54, 255), new Color32(215, 201, 165, 255), 3f);
             GUI.Label(coinBadge, coins + " COINS", badgeStyle);
 
             Rect soldBadge = new Rect(status.xMax - 94f, status.y + 90f, 76f, 31f);
-            DrawColorPanel(soldBadge, new Color32(95, 93, 130, 255), new Color32(197, 191, 238, 255), 3f);
+            DrawColorPanel(soldBadge, new Color32(82, 106, 120, 255), new Color32(154, 160, 155, 255), 3f);
             GUI.Label(soldBadge, totalCropsSold + " SOLD", badgeStyle);
         }
 
         private void DrawToolPanel()
         {
             Rect bar = new Rect(10f, Screen.height - 184f, Screen.width - 20f, 174f);
-            DrawColorPanel(bar, new Color32(92, 58, 50, 255), new Color32(247, 220, 174, 250), 6f);
+            DrawColorPanel(bar, new Color32(45, 41, 37, 255), new Color32(215, 201, 165, 250), 6f);
 
             CropDefinition crop = SelectedCrop;
             int progress = Mathf.Min(GetValue(harvestCounts, crop), petalpalThreshold);
             Rect tracker = new Rect(bar.x + 13f, bar.y + 13f, 250f, bar.height - 26f);
-            DrawColorPanel(tracker, new Color32(90, 122, 91, 255), new Color32(226, 244, 196, 255), 4f);
+            DrawColorPanel(tracker, new Color32(63, 85, 69, 255), new Color32(196, 205, 185, 255), 4f);
             GUI.Label(new Rect(tracker.x + 12f, tracker.y + 8f, 150f, 24f), "PETALDEX TRACKER", darkHeadingStyle);
             if (discoveredPetalpals.Contains(crop))
             {
@@ -664,7 +664,7 @@ namespace Petalpals
             else
             {
                 Rect silhouette = new Rect(tracker.x + 176f, tracker.y + 18f, 48f, 48f);
-                DrawColorPanel(silhouette, new Color32(87, 111, 83, 255), new Color32(139, 164, 125, 255), 3f);
+                DrawColorPanel(silhouette, new Color32(63, 85, 69, 255), new Color32(137, 151, 123, 255), 3f);
                 GUI.Label(silhouette, "?", centeredStyle);
             }
 
@@ -704,7 +704,7 @@ namespace Petalpals
 
             float menuX = bar.xMax - 270f;
             Rect guide = new Rect(menuX, bar.y + 13f, 257f, bar.height - 26f);
-            DrawColorPanel(guide, new Color32(122, 90, 122, 255), new Color32(236, 211, 237, 255), 4f);
+            DrawColorPanel(guide, new Color32(82, 106, 120, 255), new Color32(207, 216, 217, 255), 4f);
             GUI.Label(new Rect(guide.x + 12f, guide.y + 8f, 220f, 24f), "BACKPACK SHORTCUTS", darkHeadingStyle);
             GUI.Label(
                 new Rect(guide.x + 12f, guide.y + 40f, guide.width - 24f, 98f),
@@ -863,10 +863,10 @@ namespace Petalpals
         private void DrawCollection()
         {
             Rect window = new Rect(Screen.width * 0.5f - 450f, Screen.height * 0.5f - 265f, 900f, 530f);
-            DrawColorPanel(window, new Color32(73, 88, 82, 255), new Color32(255, 244, 208, 252), 7f);
+            DrawColorPanel(window, new Color32(63, 85, 69, 255), new Color32(238, 233, 218, 252), 7f);
 
             Rect header = new Rect(window.x + 20f, window.y + 16f, window.width - 40f, 47f);
-            DrawColorPanel(header, new Color32(144, 68, 79, 255), new Color32(239, 137, 143, 255), 4f);
+            DrawColorPanel(header, new Color32(90, 65, 54, 255), new Color32(138, 95, 71, 255), 4f);
             GUI.Label(new Rect(header.x + 16f, header.y + 7f, 520f, 32f), "PETALDEX: LITTLE FRIENDS OF THE FARM", darkHeadingStyle);
             GUI.Label(
                 new Rect(header.xMax - 210f, header.y + 7f, 190f, 32f),
@@ -882,19 +882,19 @@ namespace Petalpals
 
             Color32[] borders =
             {
-                new Color32(152, 111, 42, 255),
-                new Color32(170, 74, 93, 255),
-                new Color32(174, 93, 48, 255),
-                new Color32(107, 75, 113, 255),
-                new Color32(101, 91, 148, 255)
+                new Color32(99, 112, 74, 255),
+                new Color32(138, 95, 71, 255),
+                new Color32(154, 106, 82, 255),
+                new Color32(90, 65, 54, 255),
+                new Color32(82, 106, 120, 255)
             };
             Color32[] fills =
             {
-                new Color32(255, 226, 127, 255),
-                new Color32(255, 203, 213, 255),
-                new Color32(255, 211, 150, 255),
-                new Color32(225, 196, 229, 255),
-                new Color32(216, 212, 244, 255)
+                new Color32(215, 201, 165, 255),
+                new Color32(196, 205, 185, 255),
+                new Color32(201, 155, 117, 255),
+                new Color32(190, 169, 151, 255),
+                new Color32(207, 216, 217, 255)
             };
 
             float cardWidth = 158f;

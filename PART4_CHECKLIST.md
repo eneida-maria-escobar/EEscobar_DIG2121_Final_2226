@@ -2,7 +2,7 @@
 
 ## Story and Townsfolk
 
-- [x] Opening story explains that Grandmother Elara has passed away and left Willowroot Homestead to the player.
+- [x] Opening story explains that Grandmother Marianna has passed away and left Willowroot Homestead to the player.
 - [x] Four short, readable story pages introduce the farm tools, PetalDex, five crops, and five-harvest goal.
 - [x] Four townsfolk are placed beside the village shop: Maeve, Jun, Lila, and Bram.
 - [x] Each townsperson has an original 16 x 16 Pixilart sprite, name, role, and distinct color silhouette.
@@ -10,7 +10,7 @@
 - [x] A nearby prompt clearly says to press `F` to talk.
 - [x] Each neighbor has a first greeting and four progress-based dialogue updates.
 - [x] Dialogue changes after five total harvests and after one, three, and five Petalpals are found.
-- [x] Townsfolk reveal memories of Elara and information about seeds, Petalpals, buildings, and village food.
+- [x] Townsfolk reveal memories of Marianna and information about seeds, Petalpals, buildings, and village food.
 
 ## Testing and Scope
 

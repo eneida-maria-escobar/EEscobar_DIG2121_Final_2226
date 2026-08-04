@@ -114,7 +114,7 @@ TextureImporter:
       spriteID: 53b3e4db2e5bd3ba0800000000000000
       internalID: -6107525534201267403
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -135,7 +135,7 @@ TextureImporter:
       spriteID: abb8d08191b2e4fc0800000000000000
       internalID: -3508819672897320006
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -156,7 +156,7 @@ TextureImporter:
       spriteID: a2c15ac76c3d13990800000000000000
       internalID: -7407907062599574486
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -177,7 +177,7 @@ TextureImporter:
       spriteID: 83cbe1538908c9460800000000000000
       internalID: 7249810891374246968
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -198,7 +198,7 @@ TextureImporter:
       spriteID: 92d0239d681cb0a10800000000000000
       internalID: 1876806454643658025
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -219,7 +219,7 @@ TextureImporter:
       spriteID: bd680699122758470800000000000000
       internalID: 8396242568934885083
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -240,7 +240,7 @@ TextureImporter:
       spriteID: 123db0c0a03644a00800000000000000
       internalID: 739825133598528289
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -261,7 +261,7 @@ TextureImporter:
       spriteID: 694153ecc8f1aace0800000000000000
       internalID: -1393266445102279530
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -282,7 +282,7 @@ TextureImporter:
       spriteID: 9df9b70d28f993b30800000000000000
       internalID: 4267617506102583257
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     - serializedVersion: 2
@@ -303,16 +303,16 @@ TextureImporter:
       spriteID: aaf0f544d7d628ef0800000000000000
       internalID: -107403056318050390
       vertices: []
-      indices:
+      indices: 
       edges: []
       weights: []
     outline: []
     physicsShape: []
     bones: []
-    spriteID:
+    spriteID: 
     internalID: 0
     vertices: []
-    indices:
+    indices: 
     edges: []
     weights: []
     secondaryTextures: []
@@ -327,8 +327,8 @@ TextureImporter:
       Pumpkit_Run: -1393266445102279530
       Turnipuff_Idle: 4267617506102583257
       Turnipuff_Run: -107403056318050390
-  mipmapLimitGroupName:
+  mipmapLimitGroupName: 
   pSDRemoveMatte: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

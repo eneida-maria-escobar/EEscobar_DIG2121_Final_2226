@@ -4,19 +4,19 @@ All five crops use 16 x 16 pixel sprites, nearest-neighbor filtering, transparen
 
 | Crop | Mature silhouette | Main colors | Personality cue |
 | --- | --- | --- | --- |
-| Corn | Tall cob framed by wide husk leaves | Sunny yellow and leafy green | Optimistic and abundant |
-| Strawberry | Compact heart-shaped berry with a leafy crown | Berry red and cream seed highlights | Sweet and playful |
-| Carrot | Tapered root with a three-part leafy top | Warm orange and fresh green | Bright and energetic |
-| Pumpkin | Wide, round fruit with visible ribs | Cozy orange and brown-orange shadow | Generous and comforting |
-| Turnip | Round cream bulb with a purple shoulder | Cream, lavender, and green | Gentle and humble |
+| Corn | Tall cob framed by wide husk leaves | Oat, warm white, moss, and pine | Optimistic and abundant |
+| Strawberry | Compact heart-shaped berry with a leafy crown | Clay, rust, warm white, and pine | Sweet and playful |
+| Carrot | Tapered root with a three-part leafy top | Rust, clay, moss, and sage | Bright and energetic |
+| Pumpkin | Wide, round fruit with visible ribs | Clay, rust, walnut, and oat | Generous and comforting |
+| Turnip | Round warm-white bulb with a slate shoulder | Warm white, slate, and sage | Gentle and humble |
 
 ## Shared palette
 
-- Outline: `#392D2E`
-- Dark leaf: `#36683D`
-- Leaf: `#579448`
-- Light leaf: `#8FB85D`
-- Soil: `#73463A`
-- Cream highlight: `#FFF0CB`
+- Outline: `#2D2925`
+- Dark leaf: `#3F5545`
+- Leaf: `#63704A`
+- Light leaf: `#89977B`
+- Soil: `#5A4136`
+- Cream highlight: `#EEE9DA`
 
 The native sprite sheet is `Assets/Art/Crops/PetalpalsStarterCrops.png`. It is arranged in five columns (one crop per column) and four rows (one growth stage per row). The matching presentation board is `Assets/Art/Concept/StarterCropConceptBoard.png`.

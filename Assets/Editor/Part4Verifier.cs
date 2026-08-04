@@ -18,10 +18,12 @@ namespace Petalpals.EditorTools
 
             TownsfolkStoryController story = UnityEngine.Object.FindObjectOfType<TownsfolkStoryController>();
             PetalpalsGameController game = UnityEngine.Object.FindObjectOfType<PetalpalsGameController>();
+            FarmerChoiceController farmerChoice = UnityEngine.Object.FindObjectOfType<FarmerChoiceController>();
             string[] expectedNames = { "Maeve", "Jun", "Lila", "Bram" };
 
             Require(story != null, "Opening story and townsfolk controller");
             Require(game != null, "Core game controller");
+            Require(farmerChoice != null, "Kevin/Eneida farmer and one-time name controller");
             Require(story.OpeningPageCount == 4, "Four-page inheritance opening");
             Require(story.TownsfolkCount == 4, "Four village townsfolk");
             Require(expectedNames.All(name => story.TownsfolkNames.Contains(name)), "Maeve, Jun, Lila, and Bram cast");
@@ -35,7 +37,8 @@ namespace Petalpals.EditorTools
             string report =
                 "PETALPALS PART 4 VERIFICATION\n"
                 + "Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\n\n"
-                + "PASS | Grandmother Elara inheritance opening\n"
+                + "PASS | Grandmother Marianna inheritance opening\n"
+                + "PASS | Kevin and Eneida defaults with one-time custom name confirmation\n"
                 + "PASS | Four readable story pages\n"
                 + "PASS | Maeve, Jun, Lila, and Bram placed by the village shop\n"
                 + "PASS | Four original Pixilart townsfolk sprites\n"

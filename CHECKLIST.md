@@ -17,7 +17,7 @@
 - [x] Configured Visual Studio Code as the C# editor.
 - [x] Added Unity `.gitignore` and `.gitattributes` files.
 - [x] Connected the project to the public GitHub repository under Eneida Escobar's account.
-- [x] Verified the Git author is Eneida Escobar, not AlonePenguin.
+- [x] Verified the Git author is Eneida Escobar.
 
 ## III. Farm Tilemap test scene
 

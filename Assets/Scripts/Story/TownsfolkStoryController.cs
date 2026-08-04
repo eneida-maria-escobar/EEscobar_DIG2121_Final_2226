@@ -37,41 +37,41 @@ namespace Petalpals
         private readonly List<Townsperson> townsfolk = new List<Townsperson>();
         private readonly string[] openingPages =
         {
-            "Dear grandchild,\n\nIf you are reading this, I have passed on and Willowroot Homestead now belongs to you. Please do not think of it as an empty farm. It is a place full of small memories waiting to grow.",
-            "Your grandmother Elara left you her favorite hoe, watering can, seed bag, and a little field guide called the PetalDex. She believed that patient farmers could awaken kind crop spirits called Petalpals.",
-            "The neighbors remember Elara well. Maeve, Jun, Lila, and Bram each know a different piece of her story. Visit them as your farm grows; they may share more when they see what you have accomplished.",
+            "Dear {PLAYER},\n\nIf you are reading this, I have passed on and Willowroot Homestead now belongs to you. Please do not think of it as an empty farm. It is a place full of small memories waiting to grow.\n\nWith love, Grandmother Marianna",
+            "Your grandmother Marianna left you her favorite hoe, watering can, seed bag, and a little field guide called the PetalDex. She believed that patient farmers could awaken kind crop spirits called Petalpals.",
+            "The neighbors remember Marianna well. Maeve, Jun, Lila, and Bram each know a different piece of her story. Visit them as your farm grows; they may share more when they see what you have accomplished.",
             "Begin with five starter crops: corn, strawberries, carrots, pumpkins, and turnips. Harvest five of one crop, grow it once more, and its Petalpal may appear. Restore the homestead one tiny friendship at a time."
         };
 
         private readonly string[,] milestoneDialogue =
         {
             {
-                "Welcome to Willowroot! I am Maeve, the village carpenter. I repaired this porch with Elara many summers ago. Press F whenever you want to talk.",
-                "Five harvests already! Elara always said a farm wakes up when its first basket is full. The old wood around here is starting to feel cheerful again.",
+                "Welcome to Willowroot! I am Maeve, the village carpenter. I repaired this porch with Marianna many summers ago. Press F whenever you want to talk.",
+                "Five harvests already! Marianna always said a farm wakes up when its first basket is full. The old wood around here is starting to feel cheerful again.",
                 "You found your first Petalpal! Your grandmother carved tiny paw prints beneath the porch rail. I thought they were decorations, but now I understand.",
-                "Three little friends! Elara asked me to build low gates because Petalpals dislike feeling trapped. That is why your fences have roomy openings.",
-                "All five Petalpals are home. Elara would be proud. I will keep a place on every future building for their tiny doors."
+                "Three little friends! Marianna asked me to build low gates because Petalpals dislike feeling trapped. That is why your fences have roomy openings.",
+                "All five Petalpals are home. Marianna would be proud. I will keep a place on every future building for their tiny doors."
             },
             {
-                "Hello! I am Jun, keeper of the village seed counter. Elara saved every seed in labeled paper envelopes so no crop would be forgotten.",
-                "Your harvest proves the soil still has plenty of life. Sell crops at the shop and I can unlock more of Elara's five starter seeds for you.",
-                "A Petalpal chose you! Elara believed seeds remember kindness. She always watered slowly and spoke to every new sprout.",
-                "Three Petalpals means the old seed stories were true. Elara gave me the last turnip packet and asked me to save it for you.",
-                "You completed Elara's starter collection. The five seed envelopes are together again, exactly where she hoped they would be."
+                "Hello! I am Jun, keeper of the village seed counter. Marianna saved every seed in labeled paper envelopes so no crop would be forgotten.",
+                "Your harvest proves the soil still has plenty of life. Sell crops at the shop and I can unlock more of Marianna's five starter seeds for you.",
+                "A Petalpal chose you! Marianna believed seeds remember kindness. She always watered slowly and spoke to every new sprout.",
+                "Three Petalpals means the old seed stories were true. Marianna gave me the last turnip packet and asked me to save it for you.",
+                "You completed Marianna's starter collection. The five seed envelopes are together again, exactly where she hoped they would be."
             },
             {
                 "Hi, farmer! I am Lila, the village naturalist. I study footprints, feathers, leaves, and every mysterious rustle near the crops.",
                 "Five harvested crops give me enough clues to begin a field journal. Keep checking your PetalDex; every friend has a favorite crop.",
                 "Your first Petalpal is wonderful! Watch how it bobs and runs. That movement means it feels safe enough to explore the farm.",
                 "Three discoveries! Petalpals are not prizes to store away. They are neighbors, so I love that yours can roam freely outside.",
-                "Five out of five! Your PetalDex is a complete little ecosystem record. Elara's theory has become something we can all see."
+                "Five out of five! Your PetalDex is a complete little ecosystem record. Marianna's theory has become something we can all see."
             },
             {
                 "Good to meet you! I am Bram, the village baker. Your grandmother taught me to make turnip rolls without burning the bottoms.",
                 "That first basket deserves a snack. Farming is easier when goals are small: till, plant, water, harvest, then celebrate.",
-                "A tiny farm friend! Elara used to leave berry crumbs on the windowsill. I always wondered who carried them away.",
+                "A tiny farm friend! Marianna used to leave berry crumbs on the windowsill. I always wondered who carried them away.",
                 "Three Petalpals running around will keep me busy baking. Pumpkit likes warm corners, and Carrohare is much faster than I am.",
-                "The full Petalpal family is here! Tonight the village will share Elara's turnip rolls and celebrate the home you brought back to life."
+                "The full Petalpal family is here! Tonight the village will share Marianna's turnip rolls and celebrate the home you brought back to life."
             }
         };
 
@@ -323,7 +323,7 @@ namespace Petalpals
             else if (nearbyTownsperson != null)
             {
                 Rect prompt = new Rect(Screen.width * 0.5f - 190f, Screen.height - 322f, 380f, 42f);
-                DrawPanel(prompt, new Color32(72, 57, 72, 255), new Color32(255, 233, 180, 248), 4f);
+                DrawPanel(prompt, new Color32(45, 41, 37, 255), new Color32(215, 201, 165, 248), 4f);
                 GUI.Label(prompt, "Press F to talk with " + nearbyTownsperson.Name, centeredStyle);
             }
         }
@@ -338,10 +338,10 @@ namespace Petalpals
             float width = Mathf.Min(760f, Screen.width - 40f);
             float height = Mathf.Min(470f, Screen.height - 40f);
             Rect letter = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
-            DrawPanel(letter, new Color32(91, 63, 54, 255), new Color32(255, 244, 211, 255), 8f);
+            DrawPanel(letter, new Color32(90, 65, 54, 255), new Color32(238, 233, 218, 255), 8f);
 
-            GUI.Label(new Rect(letter.x + 36f, letter.y + 28f, letter.width - 72f, 42f), "A LETTER FROM GRANDMOTHER ELARA", titleStyle);
-            GUI.Label(new Rect(letter.x + 54f, letter.y + 92f, letter.width - 108f, 230f), openingPages[openingPage], bodyStyle);
+            GUI.Label(new Rect(letter.x + 36f, letter.y + 28f, letter.width - 72f, 42f), "A LETTER FROM GRANDMOTHER MARIANNA", titleStyle);
+            GUI.Label(new Rect(letter.x + 54f, letter.y + 92f, letter.width - 108f, 230f), GetOpeningPageText(), bodyStyle);
             GUI.Label(new Rect(letter.x + 54f, letter.yMax - 105f, 250f, 32f), "Page " + (openingPage + 1) + " of " + openingPages.Length, nameStyle);
             if (GUI.Button(new Rect(letter.xMax - 250f, letter.yMax - 112f, 196f, 48f), openingPage == openingPages.Length - 1 ? "Begin the farm" : "Read next page", buttonStyle))
             {
@@ -350,10 +350,18 @@ namespace Petalpals
             GUI.Label(new Rect(letter.x + 54f, letter.yMax - 55f, letter.width - 108f, 24f), "SPACE or ENTER also continues", centeredStyle);
         }
 
+        private string GetOpeningPageText()
+        {
+            string playerName = farmerChoice == null || string.IsNullOrWhiteSpace(farmerChoice.PlayerName)
+                ? "grandchild"
+                : farmerChoice.PlayerName;
+            return openingPages[openingPage].Replace("{PLAYER}", playerName);
+        }
+
         private void DrawDialogue(Townsperson person)
         {
             Rect window = new Rect(Screen.width * 0.5f - 410f, Screen.height - 360f, 820f, 208f);
-            DrawPanel(window, new Color32(73, 72, 96, 255), new Color32(255, 241, 203, 252), 6f);
+            DrawPanel(window, new Color32(82, 106, 120, 255), new Color32(238, 233, 218, 252), 6f);
             DrawSprite(new Rect(window.x + 24f, window.y + 31f, 116f, 116f), person.Portrait);
             GUI.Label(new Rect(window.x + 164f, window.y + 22f, 300f, 34f), person.Name + "  •  " + person.Role, nameStyle);
 
@@ -385,7 +393,7 @@ namespace Petalpals
                 }
 
                 Rect label = new Rect(screen.x - 52f, Screen.height - screen.y - 13f, 104f, 26f);
-                DrawPanel(label, new Color32(82, 64, 76, 220), new Color32(255, 239, 195, 230), 2f);
+                DrawPanel(label, new Color32(63, 85, 69, 220), new Color32(215, 201, 165, 230), 2f);
                 GUI.Label(label, person.Name, centeredStyle);
             }
         }
@@ -402,32 +410,32 @@ namespace Petalpals
                 fontSize = 25,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color32(101, 62, 65, 255) }
+                normal = { textColor = new Color32(90, 65, 54, 255) }
             };
             bodyStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 17,
                 wordWrap = true,
-                normal = { textColor = new Color32(68, 53, 56, 255) }
+                normal = { textColor = new Color32(45, 41, 37, 255) }
             };
             centeredStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 13,
                 fontStyle = FontStyle.Bold,
                 alignment = TextAnchor.MiddleCenter,
-                normal = { textColor = new Color32(68, 53, 56, 255) }
+                normal = { textColor = new Color32(45, 41, 37, 255) }
             };
             nameStyle = new GUIStyle(GUI.skin.label)
             {
                 fontSize = 18,
                 fontStyle = FontStyle.Bold,
-                normal = { textColor = new Color32(117, 64, 76, 255) }
+                normal = { textColor = new Color32(82, 106, 120, 255) }
             };
             buttonStyle = new GUIStyle(GUI.skin.button)
             {
                 fontSize = 16,
                 fontStyle = FontStyle.Bold,
-                normal = { textColor = new Color32(72, 49, 51, 255) }
+                normal = { textColor = new Color32(45, 41, 37, 255) }
             };
         }
 

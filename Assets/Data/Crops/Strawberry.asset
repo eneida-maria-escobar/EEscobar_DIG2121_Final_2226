@@ -27,5 +27,5 @@ MonoBehaviour:
   petalpalSprite: {fileID: -7407907062599574486, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
   petalpalRunSprite: {fileID: 7249810891374246968, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
   petalpalSpecies: Strawberry meadow bunny
-  petalpalDescription: A shy pink bunny that leaves berry-sweet footprints around
+  petalpalDescription: A shy clay-and-cream bunny that leaves berry-sweet footprints around
     watered crops.

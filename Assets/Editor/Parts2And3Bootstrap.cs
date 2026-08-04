@@ -246,10 +246,10 @@ namespace Petalpals.EditorTools
             string[] descriptions =
             {
                 "A sunny little squirrel whose corn-cob tail rustles when treasure is near.",
-                "A shy pink bunny that leaves berry-sweet footprints around watered crops.",
+                "A shy clay-and-cream bunny that leaves berry-sweet footprints around watered crops.",
                 "A speedy garden hare with leafy ears and a talent for finding loose seeds.",
                 "A playful orange fox that naps in warm soil and wears a tiny pumpkin cap.",
-                "A gentle lavender lamb with turnip-soft wool that bounces when it is happy."
+                "A gentle warm-white lamb with a slate face that bounces when it is happy."
             };
             int[] buyPrices = { 2, 3, 3, 5, 4 };
             int[] sellPrices = { 4, 7, 6, 11, 8 };

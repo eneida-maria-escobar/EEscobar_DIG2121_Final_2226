@@ -17,7 +17,7 @@ The game uses the approachable structure associated with cozy farming games: a t
 3. Open it with Unity `2022.3.62f3`.
 4. Open `Assets/Scenes/FarmScene.unity`.
 5. Press the Play button.
-6. Choose the boy or girl farmer, read Grandmother Elara's four-page letter, then click inside the Game view before using the keyboard.
+6. Choose Kevin or Eneida, keep the default name or type a custom name, confirm it permanently, read Grandmother Marianna's four-page letter, then click inside the Game view before using the keyboard.
 
 Visual Studio Code is configured as the external script editor at `C:\Microsoft VS Code\Code.exe`.
 
@@ -26,7 +26,7 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 - The illustrated bottom tool belt always shows the three farm tools, the tracked Petalpal goal, progress pips, and plain-language menu shortcuts.
 - The top-right PetalDex panel shows the current day, sunset timer, coins, crops sold, and friends found.
 - A large **NEXT** message tells the player exactly what to do with the closest plot.
-- Choose farmer: `B` or `1` for boy; `G` or `2` for girl.
+- Choose farmer: `B` or `1` for Kevin; `G` or `2` for Eneida. Type a custom name if wanted, then press `Enter` to confirm it for the rest of the game.
 - Move: `WASD` or arrow keys.
 - Select hoe: `1`.
 - Select seed bag: `2`.
@@ -52,7 +52,7 @@ Visual Studio Code is configured as the external script editor at `C:\Microsoft 
 8. Open the village shop with `B`, sell produce, and unlock the other seed types.
 9. After five normal harvests of one crop, the next one of that crop to mature becomes its Petalpal.
 10. Pick up the wiggling Petalpal. It is recorded in the PetalDex and begins running around the farm.
-11. Revisit the neighbors after harvest and Petalpal milestones to hear new memories about Elara.
+11. Revisit the neighbors after harvest and Petalpal milestones to hear new memories about Marianna.
 
 ## Five crops and Petalpals
 
@@ -81,6 +81,7 @@ To regenerate the complete scene, choose **Petalpals > Build Parts 2 and 3 Compl
 - Movement and walk animation: `Assets/Scripts/Player`
 - Inheritance story and four responsive neighbors: `Assets/Scripts/Story/TownsfolkStoryController.cs`
 - Pixilart player/Petalpal sheets: `Assets/Art/Characters`
+- Willowroot Earth palette and character direction: `Docs/WillowrootEarthPalette.md`
 - Four-stage crop sheet: `Assets/Art/Crops/PetalpalsStarterCrops.png`
 - Part 1 checklist: `CHECKLIST.md`
 - Parts 2 and 3 checklist: `PART2_PART3_CHECKLIST.md`
