@@ -2,10 +2,6 @@
 
 Petalpals is a cozy 2D pixel-art farming and creature-collecting game created by Eneida Escobar for DIG2121. The current Unity project completes the setup, core farming, economy, Petalpal collection, story, townsfolk, and testing milestones for Parts 1 through 4.
 
-Following Professor Darius Brown's feedback, the course build is intentionally scoped to five crops and five Petalpals. Crops grow across three quick five-second in-game days, and a Petalpal appears after five normal harvests so the full loop can be demonstrated in about ten minutes. The original fifty-harvest value is preserved as a configurable full-design setting.
-
-Public repository: `https://github.com/eneida-maria-escobar/EEscobar_DIG2121_Final_2226`
-
 ## Cozy farming presentation
 
 The game uses the approachable structure associated with cozy farming games: a top-down pixel farm, a repeating day-and-crop loop, numbered tools in a bottom tool belt, a village shop, an inventory, progressive seed unlocks, and a collection goal. Its creature discovery is organized in an original PetalDex field guide. Petalpals remains an original student project with its own farmer sprites, crop artwork, animal-like creature designs, names, interface, and five-harvest transformation mechanic.
