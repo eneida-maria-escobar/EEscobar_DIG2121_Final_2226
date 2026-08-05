@@ -4,20 +4,20 @@ All original character and collectible sprite work for this milestone was develo
 
 ## Farmer options
 
-`Assets/Art/Characters/FarmerOptions.png` is a 72 x 72 pixel sheet. Its first row contains Kevin's idle and two walk poses. Its second row contains Eneida's idle and two walk poses. Each farmer now uses a detailed 24 x 24 frame with shaped brows, two-tone eyes, nose and cheek pixels, a small smile, hair highlights, jacket lapels, buttons, belt hardware, visible hands, trouser cuffs, and shaded boots. Kevin has a porcelain-pale complexion and clearly visible dirty-blonde hair; Eneida has a fair complexion and long walnut-brown hair. Kevin wears muted denim, moss, walnut, and bark. Eneida wears sage, cream, denim, walnut, and clay. Unity slices the sheet into:
+`Assets/Art/Characters/FarmerOptions.png` is a 72 x 144 pixel sheet. Kevin and Eneida each have separate down, up, and side-facing rows, and every row contains an idle pose plus two alternating walk poses. Unity mirrors the side row for left movement. Arms, hands, legs, and boots visibly swing in opposite directions while the correct directional idle pose remains after the player stops. Each farmer uses a detailed 24 x 24 frame with expressive eyes, face shading, hair highlights, hands, and shaded boots. Kevin has a porcelain-pale complexion and dirty-blonde hair. Eneida has a softer feminine silhouette, fair complexion, long waved walnut-brown hair, side-swept fringe, small cream bow, cream blouse, sage pinafore, walnut belt, and blue-grey satchel. Unity slices the sheet into:
 
-- `Boy_Idle`, `Boy_WalkA`, `Boy_WalkB`
-- `Girl_Idle`, `Girl_WalkA`, `Girl_WalkB`
+- nine directional sprites for Kevin: down, up, and side idle/WalkA/WalkB poses
+- nine directional sprites for Eneida: down, up, and side idle/WalkA/WalkB poses
 
 ## Petalpals
 
-`Assets/Art/Characters/PetalpalsAnimalSheet.png` is an 80 x 32 pixel sheet drawn in Pixilart. The upper row contains five idle poses and the lower row contains five running poses:
+`Assets/Art/Characters/PetalpalsAnimalSheet.png` is a 120 x 48 pixel sheet drawn in Pixilart. The upper row contains five detailed 24 x 24 idle poses and the lower row contains five running poses with a bounce and wider stride. The original creature-collector redesign gives each companion a stronger animal silhouette, expressive eyes, crop-linked markings, and a recognizable tail, ears, crest, or fleece:
 
-- Cornocopia, an oat-and-walnut squirrel with a curled tail and moss leaf details.
-- Berrybell, a clay meadow bunny with cream ears and a sage berry collar.
-- Carrohare, a rust-and-oat garden hare with pine leaf details.
-- Pumpkit, a clay-and-walnut pumpkin-patch fox with a pine sprout.
-- Turnipuff, a warm-white lamb with a slate face and sage turnip tuft.
+- Cornocopia, a golden squirrel-drake with kernel armor, husk fins, and a spiral cob tail.
+- Berrybell, a strawberry fawn-cat with a leafy crown, berry mantle, and bell chest marking.
+- Carrohare, a swift root hare with towering leaf ears, an angular mask, and spring feet.
+- Pumpkit, a pumpkin fox-cat with carved mask markings, leaf crest, and curling vine tail.
+- Turnipuff, a cloud-lamb guardian with sprout antlers and a slate face mask.
 
 Petalpals wiggle when they are ready to harvest. After collection, Unity alternates their two Pixilart poses while they run, pause, bob, turn, and wander around the farm.
 
@@ -25,7 +25,7 @@ Petalpals wiggle when they are ready to harvest. After collection, Unity alterna
 
 `Assets/Art/Crops/PetalpalsStarterCrops.png` is an 80 x 64 pixel sheet containing four 16 x 16 growth stages for corn, strawberry, carrot, pumpkin, and turnip. Unity slices these twenty sprites and assigns them to five reusable `CropDefinition` data assets.
 
-Nearest-neighbor filtering, 16 pixels per unit, no compression, and no mipmaps preserve the crisp Pixilart appearance in Unity.
+Nearest-neighbor filtering, 16 pixels per unit for crops, 24 pixels per unit for the redesigned characters, no compression, and no mipmaps preserve the crisp Pixilart appearance in Unity.
 
 ## Townsfolk
 

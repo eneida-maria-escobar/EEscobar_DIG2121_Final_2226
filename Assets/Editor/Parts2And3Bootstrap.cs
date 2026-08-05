@@ -6,6 +6,7 @@ using Petalpals;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -41,7 +42,9 @@ namespace Petalpals.EditorTools
 
             PlayerMovement movement = playerObject.GetComponent<PlayerMovement>();
             SpriteRenderer playerRenderer = playerObject.GetComponent<SpriteRenderer>();
-            Sprite idle = FindSprite(FarmerOptionsPath, "Boy_Idle");
+            Sprite[] boyFrames = FindFarmerFrames("Boy");
+            Sprite[] girlFrames = FindFarmerFrames("Girl");
+            Sprite idle = boyFrames[0];
             playerRenderer.sprite = idle;
             playerRenderer.sortingOrder = 20;
             PlayerPixelAnimator animator = playerObject.GetComponent<PlayerPixelAnimator>();
@@ -49,7 +52,7 @@ namespace Petalpals.EditorTools
             {
                 animator = playerObject.AddComponent<PlayerPixelAnimator>();
             }
-            animator.Configure(idle, FindSprite(FarmerOptionsPath, "Boy_WalkA"), FindSprite(FarmerOptionsPath, "Boy_WalkB"));
+            animator.Configure(boyFrames);
 
             GameObject systems = new GameObject("Part 2 and 3 Gameplay Systems");
             systems.transform.SetParent(GameObject.Find("Farm Foundation").transform);
@@ -60,18 +63,8 @@ namespace Petalpals.EditorTools
             farmerChoice.Configure(
                 movement,
                 animator,
-                new[]
-                {
-                    FindSprite(FarmerOptionsPath, "Boy_Idle"),
-                    FindSprite(FarmerOptionsPath, "Boy_WalkA"),
-                    FindSprite(FarmerOptionsPath, "Boy_WalkB")
-                },
-                new[]
-                {
-                    FindSprite(FarmerOptionsPath, "Girl_Idle"),
-                    FindSprite(FarmerOptionsPath, "Girl_WalkA"),
-                    FindSprite(FarmerOptionsPath, "Girl_WalkB")
-                }
+                boyFrames,
+                girlFrames
             );
 
             PetalpalsGameController controller = systems.AddComponent<PetalpalsGameController>();
@@ -130,8 +123,8 @@ namespace Petalpals.EditorTools
         private static void ImportGameplaySprites()
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-            ConfigureMultipleSpriteSheet(PetalpalSheetPath, BuildPetalpalMetadata());
-            ConfigureMultipleSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata(), 24f);
+            ConfigureMultipleSpriteSheet(PetalpalSheetPath, BuildPetalpalMetadata(), 24f);
+            ConfigureFarmerSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata());
             ConfigureMultipleSpriteSheet(CropSheetPath, BuildCropMetadata());
             ConfigureSingleSpriteTexture(TownsfolkSheetPath);
         }
@@ -177,29 +170,78 @@ namespace Petalpals.EditorTools
             importer.SaveAndReimport();
         }
 
+        private static void ConfigureFarmerSpriteSheet(string path, SpriteMetaData[] metadata)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+            {
+                throw new FileNotFoundException("Texture importer was not found for " + path);
+            }
+
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Multiple;
+            importer.spritePixelsPerUnit = 24f;
+            importer.filterMode = FilterMode.Point;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.SaveAndReimport();
+
+            SpriteDataProviderFactories factories = new SpriteDataProviderFactories();
+            factories.Init();
+            ISpriteEditorDataProvider dataProvider = factories.GetSpriteEditorDataProviderFromObject(importer);
+            dataProvider.InitSpriteEditorDataProvider();
+
+            SpriteRect[] spriteRects = metadata.Select(item => new SpriteRect
+            {
+                name = item.name,
+                rect = item.rect,
+                pivot = item.pivot,
+                alignment = (SpriteAlignment)item.alignment,
+                border = item.border,
+                spriteID = GUID.Generate()
+            }).ToArray();
+
+            dataProvider.SetSpriteRects(spriteRects);
+            ISpriteNameFileIdDataProvider nameProvider = dataProvider.GetDataProvider<ISpriteNameFileIdDataProvider>();
+            nameProvider.SetNameFileIdPairs(
+                spriteRects.Select(item => new SpriteNameFileIdPair(item.name, item.spriteID)).ToList()
+            );
+            dataProvider.Apply();
+            importer.SaveAndReimport();
+        }
+
         private static SpriteMetaData[] BuildPetalpalMetadata()
         {
             string[] names = { "Cornocopia", "Berrybell", "Carrohare", "Pumpkit", "Turnipuff" };
             List<SpriteMetaData> metadata = new List<SpriteMetaData>();
             for (int i = 0; i < names.Length; i++)
             {
-                metadata.Add(SpriteMetadata(names[i] + "_Idle", i * 16, 16));
-                metadata.Add(SpriteMetadata(names[i] + "_Run", i * 16, 0));
+                metadata.Add(SpriteMetadata(names[i] + "_Idle", i * 24, 24, 24));
+                metadata.Add(SpriteMetadata(names[i] + "_Run", i * 24, 0, 24));
             }
             return metadata.ToArray();
         }
 
         private static SpriteMetaData[] BuildFarmerOptionsMetadata()
         {
-            return new[]
+            string[] people = { "Boy", "Girl" };
+            string[] directions = { "Down", "Up", "Side" };
+            List<SpriteMetaData> metadata = new List<SpriteMetaData>();
+            for (int person = 0; person < people.Length; person++)
             {
-                SpriteMetadata("Boy_Idle", 0, 48, 24),
-                SpriteMetadata("Boy_WalkA", 24, 48, 24),
-                SpriteMetadata("Boy_WalkB", 48, 48, 24),
-                SpriteMetadata("Girl_Idle", 0, 24, 24),
-                SpriteMetadata("Girl_WalkA", 24, 24, 24),
-                SpriteMetadata("Girl_WalkB", 48, 24, 24)
-            };
+                for (int direction = 0; direction < directions.Length; direction++)
+                {
+                    int topRow = person * 3 + direction;
+                    int unityY = 120 - topRow * 24;
+                    string prefix = people[person] + "_" + directions[direction];
+                    metadata.Add(SpriteMetadata(prefix + "_Idle", 0, unityY, 24));
+                    metadata.Add(SpriteMetadata(prefix + "_WalkA", 24, unityY, 24));
+                    metadata.Add(SpriteMetadata(prefix + "_WalkB", 48, unityY, 24));
+                }
+            }
+            return metadata.ToArray();
         }
 
         private static SpriteMetaData[] BuildCropMetadata()
@@ -368,6 +410,21 @@ namespace Petalpals.EditorTools
             text.characterSize = 0.12f;
             text.color = new Color32(255, 244, 196, 255);
             text.GetComponent<MeshRenderer>().sortingOrder = 13;
+        }
+
+        private static Sprite[] FindFarmerFrames(string person)
+        {
+            string[] directions = { "Down", "Up", "Side" };
+            string[] poses = { "Idle", "WalkA", "WalkB" };
+            List<Sprite> frames = new List<Sprite>();
+            foreach (string direction in directions)
+            {
+                foreach (string pose in poses)
+                {
+                    frames.Add(FindSprite(FarmerOptionsPath, person + "_" + direction + "_" + pose));
+                }
+            }
+            return frames.ToArray();
         }
 
         private static Sprite FindSprite(string assetPath, string spriteName)

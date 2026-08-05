@@ -1,9 +1,9 @@
 PETALPALS PARTS 2 AND 3 VERIFICATION
-Generated: 2026-08-04 20:04:04
+Generated: 2026-08-04 22:13:32
 
 PASS | Player movement and collision
 PASS | Camera follow
-PASS | Three-frame Pixilart walk cycle
+PASS | Four-direction Pixilart walk cycles with moving arms and legs
 PASS | Start-of-game boy or girl farmer choice
 PASS | Till, plant, water, grow, and harvest actions
 PASS | 15 interactive farm plots

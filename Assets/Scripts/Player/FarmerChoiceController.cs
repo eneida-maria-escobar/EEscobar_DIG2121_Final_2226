@@ -88,7 +88,7 @@ namespace Petalpals
 
         private void ChooseFarmer(string choice, string defaultName, Sprite[] frames)
         {
-            if (frames == null || frames.Length < 3 || playerAnimator == null)
+            if (frames == null || frames.Length < 9 || playerAnimator == null)
             {
                 return;
             }
@@ -100,7 +100,7 @@ namespace Petalpals
 
         private void ConfirmFarmer()
         {
-            if (pendingFrames == null || pendingFrames.Length < 3 || playerAnimator == null)
+            if (pendingFrames == null || pendingFrames.Length < 9 || playerAnimator == null)
             {
                 return;
             }
@@ -114,7 +114,7 @@ namespace Petalpals
 
             SelectedFarmer = pendingFarmer;
             PlayerName = cleanedName;
-            playerAnimator.Configure(pendingFrames[0], pendingFrames[1], pendingFrames[2]);
+            playerAnimator.Configure(pendingFrames);
             hasChosenFarmer = true;
             if (playerMovement != null)
             {
@@ -184,8 +184,8 @@ namespace Petalpals
             float cardWidth = Mathf.Min(280f, (window.width - 90f) * 0.5f);
             Rect boyCard = new Rect(window.x + 35f, window.y + 135f, cardWidth, 310f);
             Rect girlCard = new Rect(window.xMax - 35f - cardWidth, window.y + 135f, cardWidth, 310f);
-            DrawChoiceCard(boyCard, "KEVIN", "B or 1", boyFrames, "Denim cap, moss scarf, field jacket, and a little backpack", true);
-            DrawChoiceCard(girlCard, "ENEIDA", "G or 2", girlFrames, "Sage headband, long walnut hair, cream shirt, and denim satchel", false);
+            DrawChoiceCard(boyCard, "KEVIN", "B or 1", boyFrames, true);
+            DrawChoiceCard(girlCard, "ENEIDA", "G or 2", girlFrames, false);
         }
 
         private void DrawNameStep(Rect window)
@@ -235,7 +235,6 @@ namespace Petalpals
             string heading,
             string shortcut,
             Sprite[] frames,
-            string description,
             bool boy
         )
         {
@@ -249,7 +248,11 @@ namespace Petalpals
             {
                 DrawSprite(new Rect(card.x + card.width * 0.5f - 72f, card.y + 58f, 144f, 144f), frames[0]);
             }
-            GUI.Label(new Rect(card.x + 20f, card.y + 207f, card.width - 40f, 48f), description, subtitleStyle);
+            GUI.Label(
+                new Rect(card.x + 20f, card.y + 207f, card.width - 40f, 32f),
+                "Default name: " + heading,
+                subtitleStyle
+            );
 
             if (GUI.Button(new Rect(card.x + 30f, card.yMax - 54f, card.width - 60f, 38f), "Choose  [" + shortcut + "]"))
             {

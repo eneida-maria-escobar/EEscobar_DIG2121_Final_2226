@@ -1,0 +1,39 @@
+{
+  "folders": [
+    {
+      "name": "Unity Runtime Code",
+      "path": "Assets/Scripts"
+    },
+    {
+      "name": "Unity Editor and Verification Code",
+      "path": "Assets/Editor"
+    },
+    {
+      "name": "Project Documentation",
+      "path": "Docs"
+    },
+    {
+      "name": "Artwork Report and Audit Tools",
+      "path": "Tools"
+    },
+    {
+      "name": "Unity Project Root",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/Library": true,
+      "**/Logs": true,
+      "**/Temp": true,
+      "**/obj": true,
+      "**/UserSettings": true
+    },
+    "files.watcherExclude": {
+      "**/Library/**": true,
+      "**/Logs/**": true,
+      "**/Temp/**": true
+    },
+    "dotnet.defaultSolution": "PetalpalsUpgrade.sln"
+  }
+}

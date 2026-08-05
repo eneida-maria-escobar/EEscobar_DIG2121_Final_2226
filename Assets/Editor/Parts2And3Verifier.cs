@@ -59,7 +59,7 @@ namespace Petalpals.EditorTools
                 + "Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\n\n"
                 + "PASS | Player movement and collision\n"
                 + "PASS | Camera follow\n"
-                + "PASS | Three-frame Pixilart walk cycle\n"
+                + "PASS | Four-direction Pixilart walk cycles with moving arms and legs\n"
                 + "PASS | Start-of-game boy or girl farmer choice\n"
                 + "PASS | Till, plant, water, grow, and harvest actions\n"
                 + "PASS | 15 interactive farm plots\n"

@@ -19,7 +19,7 @@ Willowroot Homestead uses a quiet, woodland palette so the farm, people, interfa
 
 ## Character direction
 
-- Kevin and Eneida use detailed 24 x 24 cozy-adventure proportions: large expressive heads, shaped eyes and smiles, small bodies, layered field clothing, practical boots, and visible packs. Kevin has porcelain-pale skin and dirty-blonde hair; Eneida has fair skin and long walnut-brown hair. Their designs are original and only borrow the broad readability principles of classic farming and creature-adventure games.
+- Kevin and Eneida use detailed 24 x 24 cozy-adventure proportions with separate down, up, and side-facing walk rows. Kevin has porcelain-pale skin and dirty-blonde hair. Eneida has fair skin, long waved walnut-brown hair, a softer feminine silhouette, a cream-and-sage outfit, and a small oat-colored bow. Their designs are original and only borrow the broad readability principles of classic farming and creature-adventure games.
 - Maeve, Jun, Lila, and Bram each keep one dominant earth tone so a child can recognize them quickly at game scale.
 - Petalpals must read as animals before they read as crops. Each one gets ears, a tail or wool silhouette, bright eyes, and one small crop-leaf clue.
 - Pink, neon purple, and high-saturation gold are not part of the Willowroot Earth palette.
