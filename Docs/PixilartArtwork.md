@@ -4,7 +4,7 @@ All original character and collectible sprite work for this milestone was develo
 
 ## Farmer options
 
-`Assets/Art/Characters/FarmerOptions.png` is a 48 x 48 pixel sheet. Its first row contains Kevin's idle and two walk poses. Its second row contains Eneida's idle and two walk poses. The compact, cozy-adventure proportions use larger expressive heads, readable two-pixel eyes, layered outdoor clothing, backpacks, individual hair silhouettes, and offset arm/leg poses. Kevin wears muted denim, moss, walnut, and bark. Eneida wears sage, cream, denim, walnut, and clay. Unity slices the sheet into:
+`Assets/Art/Characters/FarmerOptions.png` is a 72 x 72 pixel sheet. Its first row contains Kevin's idle and two walk poses. Its second row contains Eneida's idle and two walk poses. Each farmer now uses a detailed 24 x 24 frame with shaped brows, two-tone eyes, nose and cheek pixels, a small smile, hair highlights, jacket lapels, buttons, belt hardware, visible hands, trouser cuffs, and shaded boots. Kevin has a porcelain-pale complexion and clearly visible dirty-blonde hair; Eneida has a fair complexion and long walnut-brown hair. Kevin wears muted denim, moss, walnut, and bark. Eneida wears sage, cream, denim, walnut, and clay. Unity slices the sheet into:
 
 - `Boy_Idle`, `Boy_WalkA`, `Boy_WalkB`
 - `Girl_Idle`, `Girl_WalkA`, `Girl_WalkB`
@@ -29,4 +29,4 @@ Nearest-neighbor filtering, 16 pixels per unit, no compression, and no mipmaps p
 
 ## Townsfolk
 
-`Assets/Art/Characters/TownsfolkSheet.png` is a 64 x 16 pixel sheet containing four original village neighbors. Maeve wears clay work clothes, Jun wears a pine cap and moss apron, Lila wears a muted denim field coat, and Bram wears an oat baker's cap with slate and clay accents. Unity slices the sheet into four 16 x 16 characters at runtime. Each neighbor gently bobs beside the village shop and has a name label, role, greeting, and progress-based dialogue.
+`Assets/Art/Characters/TownsfolkSheet.png` is a 96 x 24 pixel sheet containing four original village neighbors. Every neighbor now has a 24 x 24 silhouette with facial shading, expressive eyes, individual hair details, layered clothing, hands, belts, and a role-specific prop. Maeve wears clay work clothes and a carpenter's tool, Jun wears a pine cap, glasses, and a moss apron, Lila wears a muted denim field coat with a satchel and braid, and Bram wears an oat baker's cap, beard, and apron. Unity slices the sheet into four 24 x 24 characters at runtime. Each neighbor gently bobs beside the village shop and has a name label, role, greeting, and progress-based dialogue.

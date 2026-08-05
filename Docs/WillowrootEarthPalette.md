@@ -10,7 +10,7 @@ Willowroot Homestead uses a quiet, woodland palette so the farm, people, interfa
 | Rust | `#9A6A52` | Cheeks, hare fur, warm highlights |
 | Moss | `#63704A` | Scarves, plants, seed details |
 | Pine | `#3F5545` | Dark leaves, borders, village accents |
-| Muted Denim | `#526A78` | Kevin's cap, coats, guide panels |
+| Muted Denim | `#526A78` | Kevin's field jacket, coats, guide panels |
 | Slate | `#6E7B80` | Turnipuff's face, cool shadows |
 | Stone | `#9AA09B` | Neutral panels and quiet highlights |
 | Sage | `#89977B` | Eneida's headband, soft leaves, clothing |
@@ -19,7 +19,7 @@ Willowroot Homestead uses a quiet, woodland palette so the farm, people, interfa
 
 ## Character direction
 
-- Kevin and Eneida use cozy-adventure proportions: large expressive heads, small bodies, layered field clothing, practical boots, and visible packs. Their designs are original and only borrow the broad readability principles of classic farming and creature-adventure games.
+- Kevin and Eneida use detailed 24 x 24 cozy-adventure proportions: large expressive heads, shaped eyes and smiles, small bodies, layered field clothing, practical boots, and visible packs. Kevin has porcelain-pale skin and dirty-blonde hair; Eneida has fair skin and long walnut-brown hair. Their designs are original and only borrow the broad readability principles of classic farming and creature-adventure games.
 - Maeve, Jun, Lila, and Bram each keep one dominant earth tone so a child can recognize them quickly at game scale.
 - Petalpals must read as animals before they read as crops. Each one gets ears, a tail or wool silhouette, bright eyes, and one small crop-leaf clue.
 - Pink, neon purple, and high-saturation gold are not part of the Willowroot Earth palette.

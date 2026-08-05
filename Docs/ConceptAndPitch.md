@@ -28,7 +28,7 @@ The player should feel like a capable new farmer bringing a quiet place back to 
 - Camera: top-down 2D.
 - Controls: keyboard movement, three numbered farm tools, one context action, and clearly labeled menus.
 - Session style: a complete, satisfying course demonstration in approximately 10 minutes.
-- Visual direction: warm storybook colors, readable 16 x 16 pixel sprites, dark earthy outlines, and clean silhouettes.
+- Visual direction: warm storybook colors, detailed 24 x 24 human sprites, readable 16 x 16 crops and Petalpals, dark earthy outlines, and clean silhouettes.
 - Genre inspiration: the readable top-down farm layout, daily crop loop, bottom tool hotbar, shop, and cozy progression associated with games such as *Stardew Valley*, while retaining original Petalpals characters, artwork, names, and collection mechanic.
 
 ## Part 1 scope

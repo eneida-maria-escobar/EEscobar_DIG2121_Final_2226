@@ -180,9 +180,9 @@ namespace Petalpals
             {
                 Sprite sprite = Sprite.Create(
                     townsfolkSheet,
-                    new Rect(i * 16f, 0f, 16f, 16f),
+                    new Rect(i * 24f, 0f, 24f, 24f),
                     new Vector2(0.5f, 0.5f),
-                    16f,
+                    24f,
                     0,
                     SpriteMeshType.FullRect
                 );

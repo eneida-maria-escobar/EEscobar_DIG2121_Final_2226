@@ -131,7 +131,7 @@ namespace Petalpals.EditorTools
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigureMultipleSpriteSheet(PetalpalSheetPath, BuildPetalpalMetadata());
-            ConfigureMultipleSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata());
+            ConfigureMultipleSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata(), 24f);
             ConfigureMultipleSpriteSheet(CropSheetPath, BuildCropMetadata());
             ConfigureSingleSpriteTexture(TownsfolkSheetPath);
         }
@@ -146,7 +146,7 @@ namespace Petalpals.EditorTools
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 16f;
+            importer.spritePixelsPerUnit = 24f;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
@@ -155,7 +155,7 @@ namespace Petalpals.EditorTools
             importer.SaveAndReimport();
         }
 
-        private static void ConfigureMultipleSpriteSheet(string path, SpriteMetaData[] metadata)
+        private static void ConfigureMultipleSpriteSheet(string path, SpriteMetaData[] metadata, float pixelsPerUnit = 16f)
         {
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
@@ -165,7 +165,7 @@ namespace Petalpals.EditorTools
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = 16f;
+            importer.spritePixelsPerUnit = pixelsPerUnit;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
@@ -193,12 +193,12 @@ namespace Petalpals.EditorTools
         {
             return new[]
             {
-                SpriteMetadata("Boy_Idle", 0, 32),
-                SpriteMetadata("Boy_WalkA", 16, 32),
-                SpriteMetadata("Boy_WalkB", 32, 32),
-                SpriteMetadata("Girl_Idle", 0, 16),
-                SpriteMetadata("Girl_WalkA", 16, 16),
-                SpriteMetadata("Girl_WalkB", 32, 16)
+                SpriteMetadata("Boy_Idle", 0, 48, 24),
+                SpriteMetadata("Boy_WalkA", 24, 48, 24),
+                SpriteMetadata("Boy_WalkB", 48, 48, 24),
+                SpriteMetadata("Girl_Idle", 0, 24, 24),
+                SpriteMetadata("Girl_WalkA", 24, 24, 24),
+                SpriteMetadata("Girl_WalkB", 48, 24, 24)
             };
         }
 
@@ -218,10 +218,15 @@ namespace Petalpals.EditorTools
 
         private static SpriteMetaData SpriteMetadata(string name, int x, int y)
         {
+            return SpriteMetadata(name, x, y, 16);
+        }
+
+        private static SpriteMetaData SpriteMetadata(string name, int x, int y, int size)
+        {
             return new SpriteMetaData
             {
                 name = name,
-                rect = new Rect(x, y, 16, 16),
+                rect = new Rect(x, y, size, size),
                 pivot = new Vector2(0.5f, 0.5f),
                 alignment = (int)SpriteAlignment.Center
             };

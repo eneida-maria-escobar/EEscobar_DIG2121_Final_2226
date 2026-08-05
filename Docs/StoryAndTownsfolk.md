@@ -15,7 +15,7 @@ After choosing Kevin or Eneida, the player can keep the default name or type one
 | Lila | Naturalist | Walnut hair and muted-denim field clothes | Petalpal movement, tracks, and the purpose of the PetalDex |
 | Bram | Baker | Warm-white cap, slate trim, beard, and clay apron | Marianna's turnip rolls and village celebrations |
 
-The four original 16 x 16 sprites are stored together in `Assets/Art/Characters/TownsfolkSheet.png`. They were drawn and exported in Pixilart, then imported into Unity with point filtering and no compression.
+The four original 24 x 24 sprites are stored together in `Assets/Art/Characters/TownsfolkSheet.png`. The higher-resolution character pass adds expressive faces, hair highlights, layered clothing, hands, belts, and role props. They were drawn and exported in Pixilart, then imported into Unity with point filtering and no compression.
 
 ## Progress dialogue
 
