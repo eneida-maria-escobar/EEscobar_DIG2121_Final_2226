@@ -1,0 +1,17 @@
+PETALPALS PART 4 VERIFICATION
+Generated: 2026-08-04 20:04:04
+
+PASS | Grandmother Marianna inheritance opening
+PASS | Kevin and Eneida defaults with one-time custom name confirmation
+PASS | Four readable story pages
+PASS | Maeve, Jun, Lila, and Bram placed by the village shop
+PASS | Four original Pixilart townsfolk sprites
+PASS | F-key neighbor interaction and clear prompt
+PASS | Greeting dialogue before milestones
+PASS | New dialogue after 5 total harvests
+PASS | New dialogue after 1, 3, and 5 Petalpals
+PASS | Townsfolk gently bob to feel alive
+PASS | Full manual test checklist and balance record
+PASS | Data-table template supports later crop expansion
+PASS | Course build remains five crops and five Petalpals per instructor feedback
+PASS | Five-second days and five-harvest threshold support a ten-minute demonstration

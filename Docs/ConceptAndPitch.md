@@ -6,7 +6,7 @@ Restore a grandmother's overgrown homestead in a cozy 2D farming adventure where
 
 ## Short pitch
 
-Petalpals combines the calm, repeatable satisfaction of a farming simulator with the excitement of creature collecting. The player plants, waters, harvests, and sells crops to restore an inherited family farm. Each of the five course-version crops has a hidden companion: after approximately five harvests of one crop, the next plant becomes that crop's Petalpal. Accelerated growth keeps the entire farming-to-Petalpal loop demonstrable in about ten minutes.
+Petalpals combines the calm, repeatable satisfaction of a farming simulator with the excitement of creature collecting. The player plants, waters, harvests, and sells crops to restore an inherited family farm. Each of the five course-version crops has a hidden companion: after exactly five normal harvests of one crop, the next plant to finish growing becomes that crop's Petalpal. Accelerated growth keeps the entire farming-to-Petalpal loop demonstrable in about ten minutes.
 
 ## Player fantasy
 
@@ -26,9 +26,10 @@ The player should feel like a capable new farmer bringing a quiet place back to 
 - Audience: casual and cozy-game players age 10 and up.
 - First platform: Windows PC.
 - Camera: top-down 2D.
-- Controls: keyboard movement, with simple context actions planned for Part 2.
+- Controls: keyboard movement, three numbered farm tools, one context action, and clearly labeled menus.
 - Session style: a complete, satisfying course demonstration in approximately 10 minutes.
-- Visual direction: warm storybook colors, readable 16 x 16 pixel sprites, dark earthy outlines, and clean silhouettes.
+- Visual direction: warm storybook colors, detailed 24 x 24 human sprites, readable 16 x 16 crops and Petalpals, dark earthy outlines, and clean silhouettes.
+- Genre inspiration: the readable top-down farm layout, daily crop loop, bottom tool hotbar, shop, and cozy progression associated with games such as *Stardew Valley*, while retaining original Petalpals characters, artwork, names, and collection mechanic.
 
 ## Part 1 scope
 

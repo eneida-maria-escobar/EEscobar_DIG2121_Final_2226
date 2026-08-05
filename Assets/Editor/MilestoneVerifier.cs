@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using Petalpals;
 using UnityEditor;
@@ -70,9 +71,31 @@ namespace Petalpals.EditorTools
                 );
             }
 
+            string report =
+                "PETALPALS PART 1 VERIFICATION\n"
+                + "Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "\n\n"
+                + "PASS | Final concept and pitch document\n"
+                + "PASS | Five original Pixilart starter crops\n"
+                + "PASS | Organized Unity 2D project folders\n"
+                + "PASS | Visual Studio Code project configuration\n"
+                + "PASS | Git and GitHub project files\n"
+                + "PASS | FarmScene enabled in Build Settings\n"
+                + "PASS | Ground Tilemap: " + groundCount + " tiles\n"
+                + "PASS | Soil Tilemap: " + soilCount + " tiles\n"
+                + "PASS | Paths Tilemap: " + pathCount + " tiles\n"
+                + "PASS | Fences Tilemap: " + fenceCount + " tiles with collision\n"
+                + "PASS | Player movement, Rigidbody2D, and collision\n"
+                + "PASS | Orthographic camera follow\n";
+
+            string reportPath = Path.GetFullPath(
+                Path.Combine(Application.dataPath, "..", "Docs", "Part1Verification.txt")
+            );
+            File.WriteAllText(reportPath, report);
+            AssetDatabase.Refresh();
+
             Debug.Log(
                 string.Format(
-                    "[PETALPALS VERIFY] PASS | Ground {0} | Soil {1} | Paths {2} | Fences {3} | Player movement ready | Camera follow ready | Five crops present",
+                    "[PETALPALS VERIFY] PASS | Ground {0} | Soil {1} | Paths {2} | Fences {3} | Player movement ready | Camera follow ready | Five crops present | Report: Docs/Part1Verification.txt",
                     groundCount,
                     soilCount,
                     pathCount,
