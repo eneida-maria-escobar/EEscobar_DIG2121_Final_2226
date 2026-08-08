@@ -26,6 +26,6 @@ MonoBehaviour:
   - {fileID: -3332587450352152726, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   petalpalSprite: {fileID: 4267617506102583257, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
   petalpalRunSprite: {fileID: -107403056318050390, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
-  petalpalSpecies: Turnip-cloud lamb
-  petalpalDescription: A gentle warm-white lamb with a slate face that bounces
-    when it is happy.
+  petalpalSpecies: Cloudroot
+  petalpalDescription: A gentle Cloudroot whose soft turnip tufts bounce whenever
+    it feels safe and happy.

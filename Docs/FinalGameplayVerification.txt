@@ -1,0 +1,26 @@
+PETALPALS FINAL GAMEPLAY VERIFICATION
+Generated: 2026-08-07 22:40:03
+
+PASS | June Songbirds OGG is imported, assigned, and configured to loop through the whole game
+PASS | 18 plots form matching left and right grids
+PASS | Farmhouse and Willowroot Market sit around y=6.7 with solid colliders
+PASS | Home sign follows the confirmed farmer name and the market world sign contains no SEED label
+PASS | Townsfolk sit around y=4.9, with market owner Rowan nearest the shop
+PASS | When seven crops are planted together, only the exact sixth is reserved as the Petalpal
+PASS | The sixth crop waits for five normal harvests, then spawns one solid companion restricted below y=2.8
+PASS | The first harvested Petalpal is remembered as the player's lifelong first friend
+PASS | All five 48-pixel townsfolk designs include idle, breathe, and blink-wave frames; four active neighbors spawn with solid colliders
+PASS | Kevin and Eneida each have nine 48-pixel directional idle/walk frames at 48 PPU
+PASS | Each neighbor follows introduction, linked Petalpal memory, then final story
+PASS | The first Petalpal belongs to the player; the other four map one-to-one to the four neighbors
+PASS | Final stories count only when closed; Marianna's letter waits for five Petalpals and all four closures
+PASS | After Continue, a top-right control can reopen Marianna's final letter
+PASS | Top status panel is not called; farm status remains in the bottom HUD
+PASS | Core, story, setup, and Petalpal UI fonts are at least 20px
+PASS | Normal, hover, active, focused, and selected button states keep dark readable text
+PASS | Neighbor talk replaces the tutorial rail; toast, chatter, and HUD rectangles do not overlap
+PASS | Petalpal chatter stays behind menus, stories, and Marianna's letters
+PASS | --petalpals-choice-preview captures the untouched farmer selection screen and auto-quits
+PASS | --petalpals-ending-preview captures the verified five-Petalpal, four-memory Marianna letter and auto-quits
+
+Visual screen captures at 1280 x 720 are stored in Docs for the opening letter, farm HUD, shop, inventory, and PetalDex.

@@ -34,6 +34,6 @@
       "**/Logs/**": true,
       "**/Temp/**": true
     },
-    "dotnet.defaultSolution": "PetalpalsUpgrade.sln"
+    "dotnet.defaultSolution": "DIG2121 PROJECT.sln"
   }
 }

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Linq;
 using Petalpals;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -103,7 +104,6 @@ namespace Petalpals.EditorTools
                 "Assets/Art/Environment/soil_tile.png",
                 "Assets/Art/Environment/path_tile.png",
                 "Assets/Art/Environment/fence_tile.png",
-                "Assets/Art/Player/PlayerPlaceholder.png",
                 "Assets/Art/Crops/PetalpalsStarterCrops.png",
                 "Assets/Art/Crops/corn.png",
                 "Assets/Art/Crops/strawberry.png",
@@ -219,10 +219,13 @@ namespace Petalpals.EditorTools
 
         private static GameObject CreatePlayer(Transform parent)
         {
-            Sprite playerSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Player/PlayerPlaceholder.png");
+            Sprite playerSprite = AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/FarmerOptions.png")
+                .OfType<Sprite>()
+                .FirstOrDefault(sprite => sprite.name == "Boy_Down_Idle")
+                ?? AssetDatabase.LoadAllAssetsAtPath("Assets/Art/Characters/FarmerOptions.png").OfType<Sprite>().FirstOrDefault();
             if (playerSprite == null)
             {
-                throw new FileNotFoundException("Player placeholder sprite failed to import.");
+                throw new FileNotFoundException("Farmer sprite sheet failed to import.");
             }
 
             GameObject player = new GameObject(

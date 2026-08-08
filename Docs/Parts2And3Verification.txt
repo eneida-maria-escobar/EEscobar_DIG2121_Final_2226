@@ -1,22 +1,15 @@
 PETALPALS PARTS 2 AND 3 VERIFICATION
-Generated: 2026-08-04 22:13:32
+Generated: 2026-08-07 22:25:37
 
-PASS | Player movement and collision
-PASS | Camera follow
-PASS | Four-direction Pixilart walk cycles with moving arms and legs
-PASS | Start-of-game boy or girl farmer choice
-PASS | Till, plant, water, grow, and harvest actions
-PASS | 15 interactive farm plots
-PASS | Five crop ScriptableObject data entries
-PASS | Corn, strawberry, carrot, pumpkin, and turnip
-PASS | Three quick in-game growth days
-PASS | Inventory and coin economy
-PASS | Village shop buy/sell loop
-PASS | Progressive seed unlocks
-PASS | Per-crop harvest counters
-PASS | Course threshold 5 / original configuration 50
-PASS | Cornocopia, Berrybell, Carrohare, Pumpkit, and Turnipuff
-PASS | Five animal-like Petalpals with idle and running sprites
-PASS | Mature Petalpal attention wiggle
-PASS | Harvested Petalpals wander around the farm
-PASS | Child-friendly farm tool belt and PetalDex field guide
+SCENE CHECK | Player movement, collider, camera follow, and four-direction walk animator are present
+SCENE CHECK | One-time boy/girl farmer choice controller is present
+SCENE CHECK | 18 symmetrical farm plots are configured
+UI CHECK | Status, coins, Petalpal count, and day information remain in the bottom HUD; no top status panel is called
+DATA CHECK | Five starter crop entries each have four growth stages
+DATA CHECK | Course threshold 5 / original concept threshold 50
+DATA CHECK | Five original fictional Petalpal species have idle and running sprites
+SCENE CHECK | Farmhouse and Willowroot Market are at y=6.7; the dynamic home label and SEED-free market sign are present
+SCENE CHECK | Four neighbors are at y=4.9, with market owner Rowan closest to the shop
+CODE CHECK | Inventory, economy, counters, exact sixth-crop reservation, attention wiggle, solid roaming companion, and safe roaming bound systems are present
+AUDIO CHECK | Assets/Audio/JuneSongbirds.ogg is imported, assigned, and loops through menus and gameplay
+MANUAL PLAY CHECK | Confirm controls, collisions, shop purchases, crop loop, and responsive UI in the final build

@@ -23,7 +23,7 @@ from reportlab.platypus import (
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT = SCRIPT_DIR.parent if (SCRIPT_DIR.parent / "Assets").is_dir() else SCRIPT_DIR / "PetalpalsUpgrade"
-OUTPUT = PROJECT / "output" / "pdf" / "EEscobar_DIG2121_Final_03.pdf"
+OUTPUT = PROJECT / "output" / "pdf" / "EEscobar_DIG2121_Final_04.pdf"
 TEMP = PROJECT / "tmp" / "pdfs"
 
 CREAM = colors.HexColor("#EEE9DA")
@@ -75,11 +75,33 @@ def fit_image(path: Path, max_width: float, max_height: float) -> Image:
     return result
 
 
-def page_decor(canvas, document):
+def require_fresh_capture(capture: Path, source_paths: list[Path]) -> None:
+    """Prevent a polished report from silently reusing pre-polish screenshots."""
+    if not capture.is_file():
+        raise FileNotFoundError(f"Required fresh Unity capture is missing: {capture}")
+    existing_sources = [path for path in source_paths if path.is_file()]
+    if not existing_sources:
+        return
+    newest_source = max(existing_sources, key=lambda path: path.stat().st_mtime)
+    if capture.stat().st_mtime <= newest_source.stat().st_mtime:
+        raise ValueError(
+            f"Stale Unity capture: {capture.name} is older than {newest_source.relative_to(PROJECT)}. "
+            "Rebuild the scene, complete the manual play route, and recapture the image before regenerating Final 04."
+        )
+
+
+def page_background(canvas, document):
     canvas.saveState()
     width, height = letter
     canvas.setFillColor(CREAM)
     canvas.rect(0, 0, width, height, fill=1, stroke=0)
+    canvas.restoreState()
+
+
+def page_decor(canvas, document):
+    """Draw strips and footer after flowables so content cannot overpaint them."""
+    canvas.saveState()
+    width, height = letter
     canvas.setFillColor(GREEN)
     canvas.rect(0, height - 0.18 * inch, width, 0.18 * inch, fill=1, stroke=0)
     canvas.setFillColor(PINK)
@@ -89,9 +111,14 @@ def page_decor(canvas, document):
     canvas.line(0.55 * inch, 0.35 * inch, width - 0.55 * inch, 0.35 * inch)
     canvas.setFillColor(INK)
     canvas.setFont("Helvetica", 7.5)
-    canvas.drawString(0.55 * inch, 0.2 * inch, "Eneida Escobar | DIG2121 Final Project 03")
+    canvas.drawString(0.55 * inch, 0.2 * inch, "Eneida Escobar | DIG2121 Final Project 04")
     canvas.drawRightString(width - 0.55 * inch, 0.2 * inch, f"PETALPALS | {document.page}")
     canvas.restoreState()
+
+
+class DecoratedSimpleDocTemplate(SimpleDocTemplate):
+    def afterPage(self):
+        page_decor(self.canv, self)
 
 
 def title(text: str, size: float = 22) -> Paragraph:
@@ -219,13 +246,35 @@ def build_report() -> None:
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     TEMP.mkdir(parents=True, exist_ok=True)
 
+    art_archive = PROJECT / "Assets" / "Art" / "Concept" / "FinalPixilartImportArchive.png"
     village = PROJECT / "Docs" / "Part4VillageTownsfolk.png"
     opening = PROJECT / "Docs" / "Part4OpeningStory.png"
-    concept_board = PROJECT / "Assets" / "Art" / "Concept" / "StarterCropConceptBoard.png"
-    farmer_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "FarmerOptions.png", TEMP / "FarmerOptions_zoom.png", 10)
+    require_fresh_capture(
+        village,
+        [
+            PROJECT / "Assets" / "Editor" / "FinalArtGenerator.cs",
+            PROJECT / "Assets" / "Art" / "Characters" / "FarmerOptions.png",
+            PROJECT / "Assets" / "Art" / "Characters" / "TownsfolkSheet.png",
+            PROJECT / "Assets" / "Art" / "Characters" / "TownsfolkPixilartBoard.png",
+            PROJECT / "Assets" / "Scripts" / "Farming" / "PetalpalsGameController.cs",
+            PROJECT / "Assets" / "Scripts" / "Farming" / "PetalpalCompanion.cs",
+            PROJECT / "Assets" / "Scripts" / "Player" / "FarmerChoiceController.cs",
+            PROJECT / "Assets" / "Scripts" / "Story" / "TownsfolkStoryController.cs",
+        ],
+    )
+    require_fresh_capture(
+        opening,
+        [
+            PROJECT / "Assets" / "Art" / "Characters" / "FarmerOptions.png",
+            PROJECT / "Assets" / "Scripts" / "Player" / "FarmerChoiceController.cs",
+            PROJECT / "Assets" / "Scripts" / "Story" / "TownsfolkStoryController.cs",
+        ],
+    )
+    farmer_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "FarmerOptions.png", TEMP / "FarmerOptions_zoom.png", 6)
     crop_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Crops" / "PetalpalsStarterCrops.png", TEMP / "StarterCrops_zoom.png", 8)
     petalpal_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "PetalpalsAnimalSheet.png", TEMP / "Petalpals_zoom.png", 10)
-    townsfolk_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "TownsfolkSheet.png", TEMP / "Townsfolk_zoom.png", 12)
+    townsfolk_sheet = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "TownsfolkSheet.png", TEMP / "Townsfolk_zoom.png", 6)
+    townsfolk_board = enlarge_pixel_art(PROJECT / "Assets" / "Art" / "Characters" / "TownsfolkPixilartBoard.png", TEMP / "TownsfolkPixilartBoard_zoom.png", 4)
 
     written_markdown = (PROJECT / "Docs" / "WrittenComponent.md").read_text(encoding="utf-8")
     written_body = re.sub(r"(?m)^#.*$\n?", "", written_markdown).strip()
@@ -236,14 +285,14 @@ def build_report() -> None:
     if len(paragraphs) != 6:
         raise ValueError(f"Expected six written-component paragraphs, found {len(paragraphs)}.")
 
-    document = SimpleDocTemplate(
+    document = DecoratedSimpleDocTemplate(
         str(OUTPUT),
         pagesize=letter,
         rightMargin=0.55 * inch,
         leftMargin=0.55 * inch,
         topMargin=0.44 * inch,
         bottomMargin=0.46 * inch,
-        title="Petalpals - DIG2121 Final Project 03",
+        title="Petalpals - DIG2121 Final Project 04",
         author="Eneida Escobar",
         subject="Parts 1-4 project update and written component",
         creator="Eneida Escobar",
@@ -270,33 +319,33 @@ def build_report() -> None:
             Spacer(1, 0.11 * inch),
             info_card(
                 "ONE-SENTENCE PITCH",
-                "Restore Grandmother Marianna's homestead in a cozy 2D farming adventure where harvesting five of any crop awakens it into an adorable collectible Petalpal.",
+                "Restore Grandmother Marianna's homestead in a cozy 2D farming adventure where five ordinary harvests prepare that crop's exact sixth planted seed to awaken as a collectible Petalpal.",
                 LIGHT_GREEN,
                 7.15 * inch,
             ),
             Spacer(1, 0.09 * inch),
             two_cards(
                 info_card("COURSE SCOPE", "Five crops, five Petalpals, three five-second growth days, and one loop that fits a ten-minute grading session.", LIGHT_PINK, 3.45 * inch),
-                info_card("DELIVERABLE", "Unity 2D project, Windows build, Pixilart artwork, documentation, and public GitHub source under Eneida's account.", LAVENDER, 3.45 * inch),
+                info_card("DELIVERABLE", "Unity 2D project, reproducible Unity pixel art, named Pixilart editor autosaves, six gallery uploads pending approval, documentation, and public source under Eneida's account.", LAVENDER, 3.45 * inch),
             ),
         ]
     )
 
-    # Page 2: original Pixilart visual development.
+    # Page 2: Unity pixel art and Pixilart archive workflow.
     story.extend(
         [
             PageBreak(),
-            title("ORIGINAL PIXILART VISUAL DEVELOPMENT", 20),
-            body("The project uses the Willowroot Earth palette: bark, walnut, clay, moss, pine, muted denim, slate, stone, oat, and warm white. Dark outlines, crisp point filtering, and readable 16-pixel silhouettes keep the Pixilart PNG sheets clear in Unity.", 8.9, 12.2),
-            fit_image(concept_board, 7.2 * inch, 2.95 * inch),
+            title("UNITY PIXEL ART + PIXILART ACCOUNT QUEUE", 20),
+            body("The final character, building, and farm PNG sheets are created inside Unity with direct pixel placement and the Willowroot Earth palette. Eighteen named editor autosaves were independently visible in the signed-in EneidaMariaEsc Pixilart editor, including the 1024 x 589 complete archive, PetalpalsAnimalSprites, Townsfolk48, farmers, buildings, tiles, and crops. The gallery still reports exactly: 'You have (6) uploaded art pending approval'. Editor autosaves are not described as public gallery submissions, approvals, cloud files, or proof that the pixels originated in Pixilart.", 8.9, 12.2),
+            fit_image(art_archive, 7.2 * inch, 2.95 * inch),
             section("Five Starter Crops", SOIL),
             fit_image(crop_sheet, 5.45 * inch, 1.35 * inch),
             body("Corn, strawberry, carrot, pumpkin, and turnip each have four growth stages and a reusable Unity CropDefinition data entry.", 8.3, 10.8),
             section("Farmers, Petalpals, and Townsfolk", PINK),
             Table(
                 [
-                    [fit_image(farmer_sheet, 1.75 * inch, 0.92 * inch), fit_image(petalpal_sheet, 3.6 * inch, 0.92 * inch), fit_image(townsfolk_sheet, 2.0 * inch, 0.92 * inch)],
-                    [body("Kevin and Eneida: directional idle and walking poses.", 7.2, 8.8), body("Five creature companions: idle and running poses.", 7.2, 8.8), body("Maeve, Jun, Lila, and Bram.", 7.2, 8.8)],
+                    [fit_image(farmer_sheet, 1.75 * inch, 0.92 * inch), fit_image(petalpal_sheet, 3.6 * inch, 0.92 * inch), fit_image(townsfolk_board, 2.0 * inch, 0.92 * inch)],
+                    [body("Kevin and Eneida: 9 frames each, 18 total.", 7.2, 8.8), body("Cobkin, Berribloom, Rootrunner, Gourdling, and Cloudroot.", 7.2, 8.8), body("Townsfolk48: named 240 x 144 editor autosave; not a gallery approval.", 7.2, 8.8)],
                 ],
                 colWidths=[2.0 * inch, 3.55 * inch, 1.55 * inch],
                 style=TableStyle(
@@ -326,8 +375,8 @@ def build_report() -> None:
             Table(
                 [[
                     info_card("1. FARM", "Walk, choose the hoe, seeds, or water with 1, 2, or 3, then press E beside a plot.", GOLD, 2.25 * inch),
-                    info_card("2. GROW + SELL", "Water crops for three quick days. Harvest, open the shop with B, sell produce, and buy seeds.", LIGHT_GREEN, 2.25 * inch),
-                    info_card("3. DISCOVER", "After five normal harvests, the next crop becomes a wiggling Petalpal that joins the PetalDex and roams.", LAVENDER, 2.25 * inch),
+                    info_card("2. GROW + SELL", "Water crops for three quick days. Harvest, open Willowroot Market with B, sell produce, and buy seeds.", LIGHT_GREEN, 2.25 * inch),
+                    info_card("3. DISCOVER", "After five ordinary harvests, the sixth planted crop becomes a wiggling Petalpal. The first one bonds with the player for life.", LAVENDER, 2.25 * inch),
                 ]],
                 colWidths=[2.37 * inch] * 3,
                 style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP")]),
@@ -335,8 +384,8 @@ def build_report() -> None:
             Spacer(1, 0.11 * inch),
             section("Readable Interface and Progression", GREEN),
             two_cards(
-                info_card("TOOL BELT + PROMPTS", "Numbered actions, Petalpal progress, shortcuts, and a large NEXT prompt explain each step to a first-time player.", colors.HexColor("#FFF0D2"), 3.45 * inch),
-                info_card("PETALDEX + ECONOMY", "The top-right guide groups time, coins, sales, and discoveries. Selling one through four crops unlocks the other seed types.", colors.HexColor("#FFF0D2"), 3.45 * inch),
+                info_card("BOTTOM BAR + PROMPTS", "Numbered actions, visible Q/R seed controls, time, coins, sales, memories, Petalpal progress, shortcuts, and a NEXT prompt share the bottom interface. Gameplay type starts at 20 px at 720p and grows at 1080p.", colors.HexColor("#FFF0D2"), 3.45 * inch),
+                info_card("PETALDEX + MARKET", "Compact field-guide cards show one lifelong first friend plus four unique neighbor bonds. Willowroot Market keeps species, prices, owned amounts, unlocks, and sixth-plant progress readable.", colors.HexColor("#FFF0D2"), 3.45 * inch),
             ),
         ]
     )
@@ -348,17 +397,17 @@ def build_report() -> None:
             title("STORY, TOWNSFOLK, AND TESTING", 20),
             fit_image(opening, 7.25 * inch, 3.85 * inch),
             Spacer(1, 0.07 * inch),
-            body("After Kevin or Eneida is chosen and the one-time player name is confirmed, a four-page letter explains that Grandmother Marianna has passed away and left Willowroot Homestead to the player. The farm timer pauses while the player reads. The story introduces the tools, PetalDex, five crops, and five-harvest goal.", 9, 12.3),
+            body("After Kevin or Eneida is chosen and the one-time player name is confirmed, one complete letter explains that Grandmother Marianna has passed away and left Willowroot Homestead to the player. Its closing is not cropped. Marianna says the four neighbors eagerly wait to talk and that the first Petalpal will become the player's lifelong friend.", 9, 12.3),
             section("Four Responsive Neighbors", PINK),
             Table(
-                [[fit_image(townsfolk_sheet, 4.1 * inch, 1.05 * inch), body("<b>Maeve</b>, carpenter<br/><b>Jun</b>, seed keeper<br/><b>Lila</b>, naturalist<br/><b>Bram</b>, baker", 8.2, 10.8)]],
+                [[fit_image(townsfolk_sheet, 4.1 * inch, 1.05 * inch), body("<b>Rowan</b>, Willowroot Market owner<br/><b>Maeve</b>, lifelong friend and carpenter<br/><b>Jun</b>, Marianna's farming mentee<br/><b>Theo or Nora</b>, affectionate garden courier", 8.2, 10.8)]],
                 colWidths=[4.5 * inch, 2.6 * inch],
                 style=TableStyle([("BACKGROUND", (0, 0), (-1, -1), LAVENDER), ("BOX", (0, 0), (-1, -1), 1.0, BROWN), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 8)]),
             ),
             Spacer(1, 0.09 * inch),
             two_cards(
-                info_card("MILESTONE DIALOGUE", "Press F to talk. Each neighbor has a greeting plus new memories after 5 harvests and after 1, 3, and 5 Petalpals.", LIGHT_PINK, 3.45 * inch),
-                info_card("VERIFIED SCOPE", "Unity's Parts 1-4 checks pass. The Windows build launches and both story and village interfaces were captured from the running game.", LIGHT_GREEN, 3.45 * inch),
+                info_card("THREE-PART STORIES", "Press F to talk. Short, warm sentences explain each introduction, one unique Petalpal bond, and a final reflection a young reader can understand.", LIGHT_PINK, 3.45 * inch),
+                info_card("LEGACY ENDING", "Five Petalpals plus four closed final stories open Marianna's letter. It names the first friend and promises that companion a loved home for life.", LIGHT_GREEN, 3.45 * inch),
             ),
         ]
     )
@@ -395,20 +444,20 @@ def build_report() -> None:
             Spacer(1, 0.06 * inch),
             info_card(
                 "VERIFIED PROJECT STATUS",
-                "Parts 1-4 are complete. Unity checks pass the Tilemap farm, movement, collision, camera, farmer choices, 15 plots, five crop data entries, growth, inventory, shop, counters, five Petalpals, roaming behavior, PetalDex, inheritance story, four townsfolk, milestone dialogue, and professor-scaled timing. The Windows build succeeds.",
+                "The final verification targets cover the Tilemap farm, movement, collision, camera, eighteen 48 x 48 farmer frames, fifteen 48 x 48 animated townsfolk frames, 18 plots, five crop entries, exact sixth-plant reservation, five fictional species, cream companion chatter, one permanent player bond plus four unique neighbor bonds, large responsive text, an uncropped one-page inheritance letter, child-friendly stories, the four-story completion gate, and the reopenable Marianna ending. June Songbirds (Google Actions Sound Library, CC BY 4.0) was converted from unsupported Ogg Opus to high-quality Ogg Vorbis, imported, assigned, looped, and verified in the final Windows build with zero runtime log issues.",
                 LIGHT_GREEN,
                 7.12 * inch,
             ),
             Spacer(1, 0.09 * inch),
             Table(
-                [[Paragraph("<b>Project:</b> Petalpals", getSampleStyleSheet()["BodyText"]), Paragraph("<b>Student:</b> Eneida Escobar", getSampleStyleSheet()["BodyText"])], [Paragraph("<b>Course:</b> DIG2121", getSampleStyleSheet()["BodyText"]), Paragraph("<b>Submission:</b> Final Project 03", getSampleStyleSheet()["BodyText"])]],
+                [[Paragraph("<b>Project:</b> Petalpals", getSampleStyleSheet()["BodyText"]), Paragraph("<b>Student:</b> Eneida Escobar", getSampleStyleSheet()["BodyText"])], [Paragraph("<b>Course:</b> DIG2121", getSampleStyleSheet()["BodyText"]), Paragraph("<b>Submission:</b> Final Project 04", getSampleStyleSheet()["BodyText"])]],
                 colWidths=[3.55 * inch, 3.55 * inch],
                 style=TableStyle([("BACKGROUND", (0, 0), (-1, -1), LIGHT_PINK), ("BOX", (0, 0), (-1, -1), 1.0, BROWN), ("INNERGRID", (0, 0), (-1, -1), 0.5, BROWN), ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10), ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8)]),
             ),
         ]
     )
 
-    document.build(story, onFirstPage=page_decor, onLaterPages=page_decor)
+    document.build(story, onFirstPage=page_background, onLaterPages=page_background)
 
 
 if __name__ == "__main__":

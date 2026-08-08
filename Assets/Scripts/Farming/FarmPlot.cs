@@ -101,7 +101,7 @@ namespace Petalpals
             return true;
         }
 
-        public bool Plant(CropDefinition crop)
+        public bool Plant(CropDefinition crop, bool willBecomePetalpal = false)
         {
             if (!tilled || plantedCrop != null || crop == null || crop.GrowthSprites == null || crop.GrowthSprites.Length == 0)
             {
@@ -111,7 +111,7 @@ namespace Petalpals
             plantedCrop = crop;
             watered = false;
             mature = false;
-            petalpalCrop = false;
+            petalpalCrop = willBecomePetalpal;
             elapsedGrowthDays = 0;
             growthStage = 0;
             UpdateVisuals();
@@ -146,7 +146,6 @@ namespace Petalpals
             {
                 mature = true;
                 growthStage = lastStage;
-                petalpalCrop = game != null && game.TryReservePetalpal(plantedCrop);
             }
 
             UpdateVisuals();
@@ -212,10 +211,10 @@ namespace Petalpals
             }
 
             cropRenderer.enabled = true;
-            cropRenderer.sprite = petalpalCrop
+            cropRenderer.sprite = petalpalCrop && mature
                 ? plantedCrop.PetalpalSprite
                 : plantedCrop.GrowthSprites[Mathf.Clamp(growthStage, 0, plantedCrop.GrowthSprites.Length - 1)];
-            cropRenderer.transform.localScale = petalpalCrop ? Vector3.one * 1.15f : Vector3.one;
+            cropRenderer.transform.localScale = petalpalCrop && mature ? Vector3.one * 1.15f : Vector3.one;
         }
     }
 }

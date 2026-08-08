@@ -19,10 +19,14 @@ namespace Petalpals.EditorTools
         private const string PetalpalSheetPath = "Assets/Art/Characters/PetalpalsAnimalSheet.png";
         private const string FarmerOptionsPath = "Assets/Art/Characters/FarmerOptions.png";
         private const string TownsfolkSheetPath = "Assets/Art/Characters/TownsfolkSheet.png";
+        private const string FarmerHousePath = "Assets/Art/Buildings/farmer_house.png";
+        private const string VillageShopPath = "Assets/Art/Buildings/village_shop.png";
+        private const string BirdAmbiencePath = "Assets/Audio/JuneSongbirds.ogg";
 
         [MenuItem("Petalpals/Build Parts 2 and 3 Complete Loop")]
         public static void Generate()
         {
+            FinalArtGenerator.GenerateAll();
             ProjectBootstrap.Generate();
             ImportGameplaySprites();
 
@@ -57,7 +61,6 @@ namespace Petalpals.EditorTools
             GameObject systems = new GameObject("Part 2 and 3 Gameplay Systems");
             systems.transform.SetParent(GameObject.Find("Farm Foundation").transform);
             FarmPlot[] plots = CreateFarmPlots(systems.transform);
-            CreateVillageShop(systems.transform);
 
             FarmerChoiceController farmerChoice = systems.AddComponent<FarmerChoiceController>();
             farmerChoice.Configure(
@@ -66,6 +69,7 @@ namespace Petalpals.EditorTools
                 boyFrames,
                 girlFrames
             );
+            CreateVillageBuildings(systems.transform, farmerChoice);
 
             PetalpalsGameController controller = systems.AddComponent<PetalpalsGameController>();
             controller.Configure(movement, farmerChoice, definitions, plots, 5f, 5, 50, 40);
@@ -77,6 +81,8 @@ namespace Petalpals.EditorTools
                 controller,
                 AssetDatabase.LoadAssetAtPath<Texture2D>(TownsfolkSheetPath)
             );
+            ConfigureVillagePositions(story);
+            ConfigureBirdAmbience(systems.transform);
 
             CameraFollow follow = UnityEngine.Object.FindObjectOfType<CameraFollow>();
             if (follow != null)
@@ -124,22 +130,34 @@ namespace Petalpals.EditorTools
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
             ConfigureMultipleSpriteSheet(PetalpalSheetPath, BuildPetalpalMetadata(), 24f);
-            ConfigureFarmerSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata());
+            RefreshCharacterArtImports();
             ConfigureMultipleSpriteSheet(CropSheetPath, BuildCropMetadata());
-            ConfigureSingleSpriteTexture(TownsfolkSheetPath);
+            ConfigureSingleSpriteTexture(FarmerHousePath, 16f);
+            ConfigureSingleSpriteTexture(VillageShopPath, 16f);
         }
 
-        private static void ConfigureSingleSpriteTexture(string path)
+        /// <summary>
+        /// Applies only the importer settings and slicing used by the 48-pixel
+        /// farmer and townsfolk sheets. This is safe to call after regenerating
+        /// character PNGs without rebuilding the scene or other project assets.
+        /// </summary>
+        public static void RefreshCharacterArtImports()
+        {
+            ConfigureFarmerSpriteSheet(FarmerOptionsPath, BuildFarmerOptionsMetadata());
+            ConfigureSingleSpriteTexture(TownsfolkSheetPath, 48f);
+        }
+
+        private static void ConfigureSingleSpriteTexture(string path, float pixelsPerUnit)
         {
             TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
             if (importer == null)
             {
-                throw new FileNotFoundException("Townsfolk sprite sheet is missing.", path);
+                throw new FileNotFoundException("Pixel-art texture is missing.", path);
             }
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
-            importer.spritePixelsPerUnit = 24f;
+            importer.spritePixelsPerUnit = pixelsPerUnit;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
@@ -180,7 +198,9 @@ namespace Petalpals.EditorTools
 
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Multiple;
-            importer.spritePixelsPerUnit = 24f;
+            // 48 pixels at 48 PPU keeps the farmer exactly one world unit tall
+            // while giving the face, hair, hands, and feet room for soft detail.
+            importer.spritePixelsPerUnit = 48f;
             importer.filterMode = FilterMode.Point;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.mipmapEnabled = false;
@@ -234,11 +254,11 @@ namespace Petalpals.EditorTools
                 for (int direction = 0; direction < directions.Length; direction++)
                 {
                     int topRow = person * 3 + direction;
-                    int unityY = 120 - topRow * 24;
+                    int unityY = 240 - topRow * 48;
                     string prefix = people[person] + "_" + directions[direction];
-                    metadata.Add(SpriteMetadata(prefix + "_Idle", 0, unityY, 24));
-                    metadata.Add(SpriteMetadata(prefix + "_WalkA", 24, unityY, 24));
-                    metadata.Add(SpriteMetadata(prefix + "_WalkB", 48, unityY, 24));
+                    metadata.Add(SpriteMetadata(prefix + "_Idle", 0, unityY, 48));
+                    metadata.Add(SpriteMetadata(prefix + "_WalkA", 48, unityY, 48));
+                    metadata.Add(SpriteMetadata(prefix + "_WalkB", 96, unityY, 48));
                 }
             }
             return metadata.ToArray();
@@ -284,19 +304,19 @@ namespace Petalpals.EditorTools
             string[] pals = { "Cornocopia", "Berrybell", "Carrohare", "Pumpkit", "Turnipuff" };
             string[] species =
             {
-                "Corn-tail squirrel",
-                "Strawberry meadow bunny",
-                "Carrot-ear hare",
-                "Pumpkin patch fox",
-                "Turnip-cloud lamb"
+                "Cobkin",
+                "Berribloom",
+                "Rootrunner",
+                "Gourdling",
+                "Cloudroot"
             };
             string[] descriptions =
             {
-                "A sunny little squirrel whose corn-cob tail rustles when treasure is near.",
-                "A shy clay-and-cream bunny that leaves berry-sweet footprints around watered crops.",
-                "A speedy garden hare with leafy ears and a talent for finding loose seeds.",
-                "A playful orange fox that naps in warm soil and wears a tiny pumpkin cap.",
-                "A gentle warm-white lamb with a slate face that bounces when it is happy."
+                "A sunny Cobkin whose curled corn-tail rustles whenever a hidden seed is near.",
+                "A shy clay-and-cream Berribloom that leaves sweet berry-shaped prints by watered crops.",
+                "A speedy Rootrunner with leafy feelers and a gift for uncovering loose seeds.",
+                "A playful Gourdling that naps in warm soil beneath its tiny pumpkin crown.",
+                "A gentle Cloudroot whose soft turnip tufts bounce whenever it feels safe and happy."
             };
             int[] buyPrices = { 2, 3, 3, 5, 4 };
             int[] sellPrices = { 4, 7, 6, 11, 8 };
@@ -342,7 +362,7 @@ namespace Petalpals.EditorTools
         {
             Sprite soilSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Environment/soil_tile.png");
             List<FarmPlot> plots = new List<FarmPlot>();
-            float[] xPositions = { -9f, -7f, -5f, 5f, 7f };
+            float[] xPositions = { -9f, -7f, -5f, 5f, 7f, 9f };
             float[] yPositions = { -2f, 0f, 2f };
 
             foreach (float y in yPositions)
@@ -382,34 +402,114 @@ namespace Petalpals.EditorTools
             return plots.ToArray();
         }
 
-        private static void CreateVillageShop(Transform parent)
+        private static void CreateVillageBuildings(Transform parent, FarmerChoiceController farmerChoice)
         {
-            Sprite fenceSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Environment/fence_tile.png");
-            GameObject shop = new GameObject("Village Shop Counter", typeof(SpriteRenderer), typeof(BoxCollider2D));
-            shop.transform.SetParent(parent);
-            shop.transform.position = new Vector3(0f, 5.7f, 0f);
-            shop.transform.localScale = new Vector3(3.5f, 1.5f, 1f);
+            TextMesh farmhouseLabel = CreateBuilding(
+                parent,
+                "Marianna's Farmhouse",
+                FarmerHousePath,
+                new Vector2(-9f, 6.7f),
+                "MARIANNA'S COTTAGE"
+            );
+            DynamicBuildingLabel dynamicHomeLabel = farmhouseLabel.gameObject.AddComponent<DynamicBuildingLabel>();
+            dynamicHomeLabel.Configure(farmerChoice, farmhouseLabel);
 
-            SpriteRenderer renderer = shop.GetComponent<SpriteRenderer>();
-            renderer.sprite = fenceSprite;
-            renderer.color = new Color32(211, 145, 76, 255);
+            CreateBuilding(
+                parent,
+                "Willowroot Village Shop",
+                VillageShopPath,
+                new Vector2(9f, 6.7f),
+                "WILLOWROOT MARKET  [B]"
+            );
+        }
+
+        private static void ConfigureVillagePositions(TownsfolkStoryController story)
+        {
+            // Keep the neighbors in a welcoming row above the highest crop
+            // plots, with enough breathing room for the player's collider and
+            // the interaction prompt. Rowan is nearest the shop because his
+            // orchard supplies it; the fourth slot swaps Theo/Nora at runtime.
+            Vector2[] positions =
+            {
+                new Vector2(5.3f, 4.9f),
+                new Vector2(-5.3f, 4.9f),
+                new Vector2(-1.8f, 4.9f),
+                new Vector2(1.8f, 4.9f)
+            };
+
+            SerializedObject serializedStory = new SerializedObject(story);
+            SerializedProperty villagePositions = serializedStory.FindProperty("villagePositions");
+            if (villagePositions == null)
+            {
+                throw new InvalidOperationException("TownsfolkStoryController.villagePositions could not be serialized.");
+            }
+
+            villagePositions.arraySize = positions.Length;
+            for (int i = 0; i < positions.Length; i++)
+            {
+                villagePositions.GetArrayElementAtIndex(i).vector2Value = positions[i];
+            }
+            serializedStory.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(story);
+        }
+
+        private static void ConfigureBirdAmbience(Transform parent)
+        {
+            AudioClip clip = AssetDatabase.LoadAssetAtPath<AudioClip>(BirdAmbiencePath);
+            if (clip == null)
+            {
+                throw new InvalidOperationException(
+                    "June Songbirds must be imported as an AudioClip at " + BirdAmbiencePath
+                    + ". Confirm the OGG file is valid, let Unity finish importing it, and rebuild the scene."
+                );
+            }
+
+            GameObject ambienceObject = new GameObject(
+                "June Songbirds Ambience",
+                typeof(AudioSource),
+                typeof(BirdAmbiencePlayer)
+            );
+            ambienceObject.transform.SetParent(parent, false);
+
+            BirdAmbiencePlayer ambience = ambienceObject.GetComponent<BirdAmbiencePlayer>();
+            ambience.Configure(clip, 0.18f);
+        }
+
+        private static TextMesh CreateBuilding(Transform parent, string objectName, string spritePath, Vector2 position, string labelText)
+        {
+            Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(spritePath);
+            if (sprite == null)
+            {
+                throw new FileNotFoundException("Building sprite was not imported.", spritePath);
+            }
+
+            GameObject building = new GameObject(objectName, typeof(SpriteRenderer), typeof(BoxCollider2D));
+            building.transform.SetParent(parent);
+            building.transform.position = new Vector3(position.x, position.y, 0f);
+
+            SpriteRenderer renderer = building.GetComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
             renderer.sortingOrder = 12;
 
-            BoxCollider2D collider = shop.GetComponent<BoxCollider2D>();
-            collider.size = new Vector2(1f, 0.65f);
+            BoxCollider2D collider = building.GetComponent<BoxCollider2D>();
+            // The visible 64px building is four world units wide. This lower-body
+            // collider blocks the walls and counters while leaving roof overhangs
+            // out of the walking collision area.
+            collider.size = new Vector2(3.6f, 1.9f);
+            collider.offset = new Vector2(0f, -0.95f);
 
-            GameObject label = new GameObject("Shop Label", typeof(TextMesh));
-            label.transform.SetParent(shop.transform, false);
-            label.transform.localPosition = new Vector3(0f, 0.65f, 0f);
-            label.transform.localScale = new Vector3(0.25f, 0.58f, 1f);
+            GameObject label = new GameObject("Building Label", typeof(TextMesh));
+            label.transform.SetParent(building.transform, false);
+            label.transform.localPosition = new Vector3(0f, -2.1f, 0f);
             TextMesh text = label.GetComponent<TextMesh>();
-            text.text = "VILLAGE SHOP  [B]";
+            text.text = labelText;
             text.anchor = TextAnchor.MiddleCenter;
             text.alignment = TextAlignment.Center;
-            text.fontSize = 32;
-            text.characterSize = 0.12f;
-            text.color = new Color32(255, 244, 196, 255);
+            text.fontSize = 34;
+            text.characterSize = 0.075f;
+            text.color = new Color32(238, 233, 218, 255);
             text.GetComponent<MeshRenderer>().sortingOrder = 13;
+            return text;
         }
 
         private static Sprite[] FindFarmerFrames(string person)

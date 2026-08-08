@@ -26,6 +26,6 @@ MonoBehaviour:
   - {fileID: 2312339267018206131, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   petalpalSprite: {fileID: 1876806454643658025, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
   petalpalRunSprite: {fileID: 8396242568934885083, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
-  petalpalSpecies: Carrot-ear hare
-  petalpalDescription: A speedy garden hare with leafy ears and a talent for finding
+  petalpalSpecies: Rootrunner
+  petalpalDescription: A speedy Rootrunner with leafy feelers and a gift for uncovering
     loose seeds.

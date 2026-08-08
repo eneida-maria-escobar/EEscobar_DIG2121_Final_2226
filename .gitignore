@@ -33,7 +33,14 @@
 *.unitypackage
 *.app
 
+# Local release packages are uploaded as GitHub Release assets, not source-tracked
+/Releases/
+
 # OS/editor noise
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Python generated files
+__pycache__/
+*.py[cod]

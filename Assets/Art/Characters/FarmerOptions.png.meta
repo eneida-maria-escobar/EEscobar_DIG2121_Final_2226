@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 24
+  spritePixelsToUnits: 48
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -101,9 +101,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 120
-        width: 24
-        height: 24
+        y: 240
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -111,7 +111,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c3b70ba808283cb4e98c0175b339af64
+      spriteID: b38ca0adf5d934c42b0a06504ad6d80d
       internalID: 1643043865
       vertices: []
       indices: 
@@ -121,10 +121,10 @@ TextureImporter:
       name: Boy_Down_WalkA
       rect:
         serializedVersion: 2
-        x: 24
-        y: 120
-        width: 24
-        height: 24
+        x: 48
+        y: 240
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -132,7 +132,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d2dc5b112f6530e4abc7bec42a48e218
+      spriteID: 52c6b1bd05a26bf4bbc2378f47f2681b
       internalID: -325767058
       vertices: []
       indices: 
@@ -142,10 +142,10 @@ TextureImporter:
       name: Boy_Down_WalkB
       rect:
         serializedVersion: 2
-        x: 48
-        y: 120
-        width: 24
-        height: 24
+        x: 96
+        y: 240
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -153,7 +153,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68eb0fd46dd0e0f438d53bf284ca33d6
+      spriteID: 2f613cf6a7b9ac741b2fa47616fc3eca
       internalID: 321893717
       vertices: []
       indices: 
@@ -164,9 +164,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 96
-        width: 24
-        height: 24
+        y: 192
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,7 +174,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: de9ee69de9516cd4c9a622bd0ab212b3
+      spriteID: d4244fda025df8947bb6ea116a36cbec
       internalID: -1927999700
       vertices: []
       indices: 
@@ -184,10 +184,10 @@ TextureImporter:
       name: Boy_Up_WalkA
       rect:
         serializedVersion: 2
-        x: 24
-        y: 96
-        width: 24
-        height: 24
+        x: 48
+        y: 192
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -195,7 +195,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: bceb3dfcfc35e6940a30e177447219cf
+      spriteID: ea4a224bfb3ff7f4080fbea63d5f66e7
       internalID: 1818439140
       vertices: []
       indices: 
@@ -205,10 +205,10 @@ TextureImporter:
       name: Boy_Up_WalkB
       rect:
         serializedVersion: 2
-        x: 48
-        y: 96
-        width: 24
-        height: 24
+        x: 96
+        y: 192
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,7 +216,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0e80f3a0a4478f14bba980060eda89c8
+      spriteID: 34facc61f037d614eb553b69951d69bd
       internalID: 1892275764
       vertices: []
       indices: 
@@ -227,9 +227,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 72
-        width: 24
-        height: 24
+        y: 144
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -237,7 +237,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b5ad3e4b01032da4ba83661d2e7db66e
+      spriteID: f1cc3641b4bf39740b794eba47f8a019
       internalID: -1967097835
       vertices: []
       indices: 
@@ -247,10 +247,10 @@ TextureImporter:
       name: Boy_Side_WalkA
       rect:
         serializedVersion: 2
-        x: 24
-        y: 72
-        width: 24
-        height: 24
+        x: 48
+        y: 144
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -258,7 +258,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 01729000aebeb5b4e8ca573545d4728d
+      spriteID: 4ae4c1e902f5c6042a96706e4b2ce2ef
       internalID: -1209181144
       vertices: []
       indices: 
@@ -268,10 +268,10 @@ TextureImporter:
       name: Boy_Side_WalkB
       rect:
         serializedVersion: 2
-        x: 48
-        y: 72
-        width: 24
-        height: 24
+        x: 96
+        y: 144
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -279,7 +279,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 0f642234ebbc9bc47ad169d58492311f
+      spriteID: 7b568459fc3ef5c41900cf41f81cfbd1
       internalID: 47839772
       vertices: []
       indices: 
@@ -290,9 +290,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 48
-        width: 24
-        height: 24
+        y: 96
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -300,7 +300,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e06d2629ad4a9664f9a530ca7f1af755
+      spriteID: a1d24a8d4a10931439c6e5e43636d7dc
       internalID: 1692611066
       vertices: []
       indices: 
@@ -310,10 +310,10 @@ TextureImporter:
       name: Girl_Down_WalkA
       rect:
         serializedVersion: 2
-        x: 24
-        y: 48
-        width: 24
-        height: 24
+        x: 48
+        y: 96
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -321,7 +321,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 504bd76cc5535d0449f576f70898fb91
+      spriteID: ed7a9f62a60ab424b906db49eace307f
       internalID: -1650599864
       vertices: []
       indices: 
@@ -331,10 +331,10 @@ TextureImporter:
       name: Girl_Down_WalkB
       rect:
         serializedVersion: 2
-        x: 48
-        y: 48
-        width: 24
-        height: 24
+        x: 96
+        y: 96
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -342,7 +342,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 050897ceb6769a44abaa8b161f3989ac
+      spriteID: 1447be636d9e61145a30563e016619b2
       internalID: 139707433
       vertices: []
       indices: 
@@ -353,9 +353,9 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 24
-        width: 24
-        height: 24
+        y: 48
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -363,7 +363,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3c5a60eb886a9144faa2d6afae859de5
+      spriteID: 821de6176fed8a8448af037561e8cec0
       internalID: -567659258
       vertices: []
       indices: 
@@ -373,10 +373,10 @@ TextureImporter:
       name: Girl_Up_WalkA
       rect:
         serializedVersion: 2
-        x: 24
-        y: 24
-        width: 24
-        height: 24
+        x: 48
+        y: 48
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -384,7 +384,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5a1522533ccdb9c44968970473f670c4
+      spriteID: 0b50127e9c430c5478f1b387962009a2
       internalID: -646416865
       vertices: []
       indices: 
@@ -394,10 +394,10 @@ TextureImporter:
       name: Girl_Up_WalkB
       rect:
         serializedVersion: 2
-        x: 48
-        y: 24
-        width: 24
-        height: 24
+        x: 96
+        y: 48
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -405,7 +405,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a88fb065f315d6e4b8e08e5617259443
+      spriteID: 23d02bf39c9400246a6b529acbfa8048
       internalID: -1299808198
       vertices: []
       indices: 
@@ -417,8 +417,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 24
-        height: 24
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -426,7 +426,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5d6e200bf08dddc4bb85636e15b5e07c
+      spriteID: f6716d5acfcd1724d846224882a8e564
       internalID: 1026866934
       vertices: []
       indices: 
@@ -436,10 +436,10 @@ TextureImporter:
       name: Girl_Side_WalkA
       rect:
         serializedVersion: 2
-        x: 24
+        x: 48
         y: 0
-        width: 24
-        height: 24
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -447,7 +447,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68e30942e4816dc42a61b232125b4b74
+      spriteID: a566d33306649564ca1e1095bd4d7770
       internalID: 669151589
       vertices: []
       indices: 
@@ -457,10 +457,10 @@ TextureImporter:
       name: Girl_Side_WalkB
       rect:
         serializedVersion: 2
-        x: 48
+        x: 96
         y: 0
-        width: 24
-        height: 24
+        width: 48
+        height: 48
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -468,7 +468,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 408e6fefd07b02746904e8b035d351e0
+      spriteID: f44f669c35fab4f459851b5e6415b455
       internalID: 122406428
       vertices: []
       indices: 

@@ -1,7 +1,7 @@
-crop_id,display_name,seed_price,sell_price,unlock_after_sales,growth_days,petalpal_name,active_in_course_build,notes
-corn,Corn,2,4,0,3,Cornocopia,true,Starter crop
-strawberry,Strawberry,3,7,1,3,Berrybell,true,Starter crop
-carrot,Carrot,3,6,2,3,Carrohare,true,Starter crop
-pumpkin,Pumpkin,5,11,3,3,Pumpkit,true,Starter crop
-turnip,Turnip,4,8,4,3,Turnipuff,true,Starter crop
-future_template,Future Crop,0,0,0,3,Future Petalpal,false,Duplicate a CropDefinition only after course testing
+crop_id,display_name,seed_price,sell_price,unlock_after_sales,growth_days,petalpal_name,petalpal_species,active_in_course_build,notes
+corn,Corn,2,4,0,3,Cornocopia,Cobkin,true,Sixth planted corn becomes its Petalpal after five ordinary harvests
+strawberry,Strawberry,3,7,1,3,Berrybell,Berribloom,true,Sixth planted strawberry becomes its Petalpal after five ordinary harvests
+carrot,Carrot,3,6,2,3,Carrohare,Rootrunner,true,Sixth planted carrot becomes its Petalpal after five ordinary harvests
+pumpkin,Pumpkin,5,11,3,3,Pumpkit,Gourdling,true,Sixth planted pumpkin becomes its Petalpal after five ordinary harvests
+turnip,Turnip,4,8,4,3,Turnipuff,Cloudroot,true,Sixth planted turnip becomes its Petalpal after five ordinary harvests
+future_template,Future Crop,0,0,0,3,Future Petalpal,Future Species,false,Duplicate a CropDefinition only after course testing

@@ -26,6 +26,6 @@ MonoBehaviour:
   - {fileID: -8304761740423019049, guid: 16bd6a5fcc3f5c049b96dd471393f3ac, type: 3}
   petalpalSprite: {fileID: -6107525534201267403, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
   petalpalRunSprite: {fileID: -3508819672897320006, guid: 884e3021f34ee69499d68d8e0a9c9a9d, type: 3}
-  petalpalSpecies: Corn-tail squirrel
-  petalpalDescription: A sunny little squirrel whose corn-cob tail rustles when treasure
-    is near.
+  petalpalSpecies: Cobkin
+  petalpalDescription: A sunny Cobkin whose curled corn-tail rustles whenever a hidden
+    seed is near.
