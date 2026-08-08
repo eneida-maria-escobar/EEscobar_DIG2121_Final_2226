@@ -6,6 +6,13 @@ Petalpals is a cozy 2D pixel-art farming and creature-collecting game created by
 
 Professor Darius Brown recommended reducing the original long-form concept so its complete loop could be demonstrated during grading. The course build therefore contains five crops, five Petalpals, five-second in-game days, and a five-harvest goal. It retains the larger concept's data-driven structure without requiring one hundred crops or fifty harvests during the graded session.
 
+## Play Petalpals
+
+- **Play in a browser:** [Launch Petalpals](https://eneida-maria-escobar.github.io/EEscobar_DIG2121_Final_2226/). Nothing needs to be downloaded or installed.
+- **Play on Windows:** [Download Petalpals Final Playable](https://github.com/eneida-maria-escobar/EEscobar_DIG2121_Final_2226/releases/tag/v1.0.0-final), extract `Petalpals-Windows.zip`, and double-click `Petalpals.exe`.
+
+The browser page opens directly to the farmer chooser. Click inside the game once, then use the controls listed below. The professor can play from the browser link without opening the Unity source files.
+
 ## Start the game in Unity
 
 1. Open Unity Hub.
@@ -92,13 +99,14 @@ Separately, six Unity-created gallery uploads are saved/queued pending Pixilart'
 
 In Unity, choose **Petalpals > Verify Part 1 Milestone**, **Petalpals > Verify Parts 2 and 3**, and **Petalpals > Verify Part 4 Story and Testing**. The current text reports are saved in `Docs`.
 
-To regenerate the complete scene, choose **Petalpals > Build Parts 2 and 3 Complete Loop**. To create a playable Windows build, choose **Petalpals > Build Windows Playable**.
+To regenerate the complete scene, choose **Petalpals > Build Parts 2 and 3 Complete Loop**. To create a playable Windows build, choose **Petalpals > Build Windows Playable**. To regenerate the browser build, choose **Petalpals > Build WebGL for GitHub Pages**.
 
 The official **June Songbirds** file from the Google Actions Sound Library is credited under CC BY 4.0 in `Docs/AudioCredits.md`. Its original Ogg Opus download was preserved outside the project, then converted to high-quality Ogg Vorbis at `Assets/Audio/JuneSongbirds.ogg` because Unity 2022 rejected the Opus stream. Unity generated its metadata, the farm scene assigns it, and both gameplay verifiers confirm continuous looping through menus and gameplay. The final Windows keyboard smoke and screenshot session produced zero runtime log issues.
 
 ## Key deliverables
 
 - Playable Unity scene: `Assets/Scenes/FarmScene.unity`
+- Direct browser playable: `https://eneida-maria-escobar.github.io/EEscobar_DIG2121_Final_2226/`
 - Final Unity pixel-art generator: `Assets/Editor/FinalArtGenerator.cs`
 - Pixilart import archive: `Assets/Art/Concept/FinalPixilartImportArchive.png` (1600 x 920 local source) plus named editor autosave **PetalpalsAllFinalSprites** (1024 x 589 after Pixilart's maximum-canvas resize); not an additional gallery submission or public approval
 - Farmhouse and Willowroot Market: `Assets/Art/Buildings`

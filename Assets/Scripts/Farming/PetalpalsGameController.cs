@@ -57,6 +57,7 @@ namespace Petalpals
         private float messageTimer = 8f;
         private bool completionLetterOpen;
         private bool completionLetterSeen;
+        private bool webEndScreenOpen;
         private int collectionPage;
         private bool stylesUseLargeLayout;
         private bool stylesBuilt;
@@ -271,6 +272,9 @@ namespace Petalpals
 
         private static bool HasEndingPreviewArgument()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return false;
+#else
             foreach (string argument in System.Environment.GetCommandLineArgs())
             {
                 if (argument.StartsWith("--petalpals-ending-preview=", System.StringComparison.OrdinalIgnoreCase))
@@ -279,6 +283,7 @@ namespace Petalpals
                 }
             }
             return false;
+#endif
         }
 
         private void Start()
@@ -303,6 +308,7 @@ namespace Petalpals
 
         private void ApplyPreviewPanelArgument()
         {
+#if !UNITY_WEBGL || UNITY_EDITOR
             foreach (string argument in System.Environment.GetCommandLineArgs())
             {
                 if (argument.StartsWith("--petalpals-shop-preview=", System.StringComparison.OrdinalIgnoreCase))
@@ -318,6 +324,7 @@ namespace Petalpals
                     openPanel = OpenPanel.Collection;
                 }
             }
+#endif
         }
 
         private void Update()
@@ -840,7 +847,9 @@ namespace Petalpals
 
             if (GUI.Button(new Rect(letter.x + 48f + buttonWidth, buttonY, buttonWidth, buttonHeight), "END GAME", panelButtonStyle))
             {
-#if UNITY_EDITOR
+#if UNITY_WEBGL && !UNITY_EDITOR
+                OpenWebEndScreen();
+#elif UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
 #else
                 Application.Quit();
@@ -851,6 +860,55 @@ namespace Petalpals
             {
                 Time.timeScale = 1f;
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+        }
+
+        private void OpenWebEndScreen()
+        {
+            completionLetterOpen = false;
+            webEndScreenOpen = true;
+            openPanel = OpenPanel.None;
+            NeighborPromptActive = false;
+            InputPaused = true;
+            if (player != null)
+            {
+                player.InputEnabled = false;
+            }
+        }
+
+        private void DrawWebEndScreen()
+        {
+            GUI.color = new Color32(190, 166, 132, 255);
+            GUI.DrawTexture(new Rect(0f, 0f, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+
+            float width = Mathf.Min(780f, Screen.width - 24f);
+            float height = Mathf.Min(470f, Screen.height - 16f);
+            Rect card = new Rect((Screen.width - width) * 0.5f, (Screen.height - height) * 0.5f, width, height);
+            DrawColorPanel(card, new Color32(90, 65, 54, 255), new Color32(242, 232, 210, 255), 8f);
+
+            Rect ribbon = new Rect(card.x + 28f, card.y + 24f, card.width - 56f, 64f);
+            DrawColorPanel(ribbon, new Color32(63, 85, 69, 255), new Color32(137, 151, 123, 255), 4f);
+            GUI.Label(ribbon, "THANK YOU FOR PLAYING PETALPALS!", badgeStyle);
+
+            GUI.Label(
+                new Rect(card.x + 52f, ribbon.yMax + 24f, card.width - 104f, 150f),
+                "You helped Willowroot Farm bloom. Every Petalpal is safe, and every neighbor has a new memory to treasure.\n\n"
+                + "Grandmother Marianna would be very proud of you.",
+                darkTextStyle
+            );
+
+            float buttonWidth = Mathf.Min(360f, card.width - 104f);
+            float buttonX = card.x + (card.width - buttonWidth) * 0.5f;
+            if (GUI.Button(new Rect(buttonX, card.yMax - 140f, buttonWidth, 58f), "PLAY AGAIN FROM THE START", panelButtonStyle))
+            {
+                Time.timeScale = 1f;
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+            if (GUI.Button(new Rect(buttonX, card.yMax - 72f, buttonWidth, 50f), "READ MARIANNA'S LETTER AGAIN", panelButtonStyle))
+            {
+                webEndScreenOpen = false;
+                completionLetterOpen = true;
             }
         }
 
@@ -879,6 +937,11 @@ namespace Petalpals
             }
 
             BuildStyles();
+            if (webEndScreenOpen)
+            {
+                DrawWebEndScreen();
+                return;
+            }
             if (completionLetterOpen)
             {
                 DrawCompletionLetter();

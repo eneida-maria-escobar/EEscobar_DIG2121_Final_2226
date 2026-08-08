@@ -84,6 +84,7 @@ namespace Petalpals
 
         private bool openingStarted;
         private bool openingComplete;
+        private float openingInputReadyAt;
         private bool villagePreview;
         private bool talkKeyHeld;
         private Townsperson nearbyTownsperson;
@@ -133,6 +134,10 @@ namespace Petalpals
             if (!openingStarted)
             {
                 openingStarted = true;
+                // The farmer-name screen can confirm with ENTER or SPACE. Give
+                // that keypress time to end before the letter accepts input so
+                // one press cannot both confirm a name and skip Marianna's letter.
+                openingInputReadyAt = Time.unscaledTime + 0.4f;
                 if (villagePreview)
                 {
                     openingComplete = true;
@@ -154,7 +159,8 @@ namespace Petalpals
             if (!openingComplete)
             {
                 SetNeighborPromptActive(false);
-                if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return))
+                if (Time.unscaledTime >= openingInputReadyAt &&
+                    (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Return)))
                 {
                     AdvanceOpening();
                 }
@@ -417,6 +423,9 @@ namespace Petalpals
 
         private static bool HasVillagePreviewArgument()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return false;
+#else
             string[] prefixes =
             {
                 "--petalpals-village-preview=",
@@ -435,6 +444,7 @@ namespace Petalpals
                 }
             }
             return false;
+#endif
         }
 
         private int CurrentDialogueMilestone()
@@ -548,7 +558,8 @@ namespace Petalpals
             float footerY = letter.yMax - 66f;
             Rect body = new Rect(letter.x + 54f, letter.y + 92f, letter.width - 108f, footerY - (letter.y + 92f) - 12f);
             GUI.Label(body, GetOpeningPageText(), bodyStyle);
-            if (GUI.Button(new Rect(letter.xMax - 284f, footerY, 240f, 54f), "Begin the farm", buttonStyle))
+            if (Time.unscaledTime >= openingInputReadyAt &&
+                GUI.Button(new Rect(letter.xMax - 284f, footerY, 240f, 54f), "Begin the farm", buttonStyle))
             {
                 AdvanceOpening();
             }

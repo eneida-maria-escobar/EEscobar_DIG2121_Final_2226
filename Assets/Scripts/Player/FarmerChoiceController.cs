@@ -58,11 +58,13 @@ namespace Petalpals
                 playerMovement.InputEnabled = false;
             }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
             string previewPath = GetPreviewPath();
             if (!string.IsNullOrWhiteSpace(previewPath))
             {
                 StartCoroutine(CaptureInterfacePreview(previewPath, GetPreviewMode()));
             }
+#endif
         }
 
         private void Update()
@@ -133,6 +135,7 @@ namespace Petalpals
             }
         }
 
+#if !UNITY_WEBGL || UNITY_EDITOR
         private IEnumerator CaptureInterfacePreview(string outputPath, PreviewMode previewMode)
         {
             yield return null;
@@ -210,6 +213,7 @@ namespace Petalpals
 
             return string.Empty;
         }
+#endif
 
         private void OnGUI()
         {
